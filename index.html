@@ -593,8 +593,9 @@ main > section { scroll-margin-top: var(--header-height); }
       <div class="wrap feature">
         <div class="section-copy">
           <h2 id="about-title">About N8 Detailz</h2>
-          <p>I’m Nathan, the owner of N8 Detailz. I started detailing out of my mom’s cars. Since then, I’ve personally detailed hundreds of vehicles across LA and built out my own van to bring professional detailing to homes and workplaces across Los Angeles and Orange County.</p>
-          <p>I carry my own spot-free water and run my detailing equipment on a power bank to keep noise down. You don’t need to provide anything.</p>
+          <p>Hi, I’m Nathan, owner of N8 Detailz. We bring interior and exterior detailing, paint correction, and ceramic coatings to you across Los Angeles and Orange County.</p>
+          <p>Our van brings its own spot-free water and runs on quiet battery power. Leave the hose and extension cord in the garage. All we need is a safe spot to work, whether that’s at home, at your workplace, or in a parking lot with permission.</p>
+          <p>We also offer paint protection film (PPF) and drop-off ceramic window tinting. Mobile tinting is coming soon.</p>
           <div class="actions"><a class="btn outline" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services?buttonTextColor=ffffff&amp;color=212121&amp;locale=en&amp;referrer=so" target="_blank" rel="noopener">Book Your Detail</a></div>
         </div>
         <figure>
@@ -818,11 +819,11 @@ main > section { scroll-margin-top: var(--header-height); }
       <div class="wrap action-layout">
         <div>
           <h2 id="tint-title">Window Tint</h2>
-          <p class="intro">We install ceramic window tint. Tell us which windows you want covered and which shade you prefer for the rear glass.</p>
+          <p class="intro">We install ceramic window tint by drop-off. Tell us which windows you want covered and which shade you prefer for the rear glass.</p>
           <dl class="tint-rates">
             <div><dt>Eligible Front Two Windows</dt><dd>Starting at $150</dd></div>
-            <div><dt>Mobile Tinting</dt><dd>Additional $175</dd></div>
             <div><dt>Drop-Off Tinting</dt><dd>No additional fee</dd></div>
+            <div><dt>Mobile Tinting</dt><dd>Coming soon</dd></div>
           </dl>
           <figure class="shade-guide" aria-labelledby="shade-title" aria-describedby="shade-note">
             <figcaption id="shade-title">Compare Tint Shades</figcaption>
@@ -843,6 +844,7 @@ main > section { scroll-margin-top: var(--header-height); }
             <input type="hidden" name="form-name" value="tint-quote">
             <p hidden><label>Leave this field blank <input name="company-website" tabindex="-1" autocomplete="off"></label></p>
             <input type="hidden" name="tint-type" value="Ceramic">
+            <input type="hidden" name="service-preference" value="Drop-off">
             <input type="hidden" name="estimate-summary">
             <div class="quote-fields">
               <label>Vehicle Year<input name="vehicle-year" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="2024" required></label>
@@ -853,14 +855,6 @@ main > section { scroll-margin-top: var(--header-height); }
               <datalist id="vehicle-makes"></datalist>
               <datalist id="vehicle-models"></datalist>
               <datalist id="vehicle-trims"></datalist>
-              <label class="quote-full">Service Preference
-                <select name="service-preference" required>
-                  <option value="">Select service preference</option>
-                  <option value="Drop-off">Drop-Off (no additional fee)</option>
-                  <option value="Mobile">Mobile (+$175)</option>
-                  <option value="Either">Either</option>
-                </select>
-              </label>
               <label class="quote-full">Which windows would you like covered?
                 <select name="windows" required>
                   <option value="">Select coverage</option>
@@ -889,7 +883,6 @@ main > section { scroll-margin-top: var(--header-height); }
                   <option value="Not sure">Not sure</option>
                 </select>
               </label>
-              <label data-tint-location>Mobile Service City or ZIP<input name="service-area" autocomplete="off" maxlength="100" placeholder="e.g. Long Beach"></label>
               <fieldset class="quote-group quote-full front-glass" data-front-glass>
                 <legend>Front Glass Acknowledgment</legend>
                 <p class="form-note">California limits aftermarket film on the front side windows and windshield. N8 Detailz will review your glass and quote eligible options. <a class="text-link" href="https://www.chp.ca.gov/faq" target="_blank" rel="noopener">California Highway Patrol guidance</a></p>
@@ -901,7 +894,7 @@ main > section { scroll-margin-top: var(--header-height); }
             </div>
             <div class="estimate-card tint-estimate" aria-live="polite">
               <h3>Your Tint Estimate</h3>
-              <p class="form-note" data-tint-message>Choose your coverage and service preference. Full-vehicle and windshield pricing are quoted for your vehicle.</p>
+              <p class="form-note" data-tint-message>Choose your window coverage to see available pricing.</p>
             </div>
             <fieldset class="quote-group">
               <legend>Request Your Quote</legend>
@@ -1352,11 +1345,9 @@ main > section { scroll-margin-top: var(--header-height); }
   const field = name => form.elements.namedItem(name);
   const message = form.querySelector('[data-tint-message]');
   const coverage = field('windows');
-  const service = field('service-preference');
   const addWindshield = field('include-front-windshield');
   const acknowledgment = field('front-glass-acknowledgment');
   const frontPairStartingPrice = 150;
-  const mobileCharge = 175;
 
   function update() {
     const frontPairOnly = coverage.value === 'Front side windows';
@@ -1377,28 +1368,19 @@ main > section { scroll-margin-top: var(--header-height); }
     acknowledgment.required = !frontGlass.hidden;
     if (frontGlass.hidden) acknowledgment.checked = false;
 
-    const area = field('service-area');
-    area.disabled = service.value === 'Drop-off';
-    area.required = service.value === 'Mobile';
-    form.querySelector('[data-tint-location]').hidden = area.disabled;
-
-    let estimate = 'Choose coverage and service preference to see available pricing.';
-    if (coverage.value && service.value) {
+    let estimate = 'Choose your window coverage to see available pricing.';
+    if (coverage.value) {
       if (frontPairOnly) {
-        const total = frontPairStartingPrice + (service.value === 'Mobile' ? mobileCharge : 0);
-        estimate = 'Eligible front two windows start at $' + total;
-        if (service.value === 'Mobile') estimate += ' ($150 tint + $175 mobile service)';
-        if (service.value === 'Either') estimate += ' for drop-off or $' + (frontPairStartingPrice + mobileCharge) + ' for mobile service';
-        estimate += '.';
+        estimate = 'Eligible front two windows start at $' + frontPairStartingPrice + ' for drop-off.';
         if (extraWindshield) estimate += ' We’ll confirm windshield eligibility and pricing separately.';
-        if (field('existing-film').value !== 'No') estimate += ' Any old-film removal is quoted separately.';
+        const existingFilm = field('existing-film').value;
+        if (existingFilm === 'Yes' || existingFilm === 'Not sure') estimate += ' Any old-film removal is quoted separately.';
       } else {
-        estimate = 'We’ll quote your ceramic tint after reviewing the vehicle and coverage.';
-        if (service.value !== 'Drop-off') estimate += ' Mobile service adds $' + mobileCharge + '.';
+        estimate = 'We’ll confirm your drop-off tint quote after reviewing your vehicle and window coverage.';
       }
     }
     message.textContent = estimate;
-    field('estimate-summary').value = coverage.value && service.value ? estimate : '';
+    field('estimate-summary').value = coverage.value ? estimate : '';
   }
 
   form.addEventListener('change', update);
