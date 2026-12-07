@@ -871,10 +871,19 @@ main > section { scroll-margin-top: var(--header-height); }
                   <option value="Not sure">Not sure</option>
                 </select>
               </label>
+              <label class="quote-full" data-removal-coverage>Which windows need old film removed?
+                <select name="tint-removal-coverage">
+                  <option value="">Select removal coverage</option>
+                  <option value="pair">Two windows</option>
+                  <option value="sides-rear">Sides and rear glass</option>
+                  <option value="other">Other / Not sure</option>
+                </select>
+              </label>
             </div>
             <div class="estimate-card tint-estimate" aria-live="polite" aria-atomic="true">
               <h3>Your Tint Estimate</h3>
               <strong class="tint-estimate-price" data-tint-price hidden></strong>
+              <ul class="package-includes" data-tint-breakdown hidden></ul>
               <p class="form-note" data-tint-message>Choose your vehicle size and window coverage to see available pricing.</p>
             </div>
             <fieldset class="quote-group">
@@ -1214,8 +1223,8 @@ main > section { scroll-margin-top: var(--header-height); }
     maximumFractionDigits: 2
   });
   const packages = {
-    exterior: {name: 'Exterior Wash', small: 60, large: 80, url: 'https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/4RI4EL562QD26SFIQ4FMS73X'},
-    express: {name: 'Express Detail', small: 100, large: 120, url: 'https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/7UXBQWMNPJPBYH6SEAGYPWIZ'},
+    exterior: {name: 'Exterior Wash', small: 60, large: 95, url: 'https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/4RI4EL562QD26SFIQ4FMS73X'},
+    express: {name: 'Express Detail', small: 100, large: 150, url: 'https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/7UXBQWMNPJPBYH6SEAGYPWIZ'},
     signature: {name: 'Signature Detail', small: 180, large: 220, url: 'https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/TSRAJGC7LDS7LLMLBFIZ7VVA'},
     premium: {name: 'Premium Detail', small: 250, large: 300, url: 'https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/PRT2TQX777G7J3RQHBNDJCLL'},
     interior: {name: 'Deep Interior Detail', small: 180, large: 220, url: 'https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/PORWL7MNRQH7PJWWWMENQIUU'}
@@ -1346,13 +1355,25 @@ main > section { scroll-margin-top: var(--header-height); }
   const form = document.querySelector('[name="tint-quote"]');
   const field = name => form.elements.namedItem(name);
   const price = form.querySelector('[data-tint-price]');
+  const breakdown = form.querySelector('[data-tint-breakdown]');
   const message = form.querySelector('[data-tint-message]');
   const coverage = field('windows');
   const size = field('vehicle-size');
   const addWindshield = field('include-front-windshield');
   const acknowledgment = field('front-glass-acknowledgment');
+  const existingFilm = field('existing-film');
+  const removalCoverage = field('tint-removal-coverage');
   const startingRates = {
-    'Front side windows': {'Sedan / Small SUV': 150, 'Large Truck / SUV': 150}
+    'Front side windows': {'Sedan / Small SUV': 150, 'Large Truck / SUV': 150},
+    'Rear side windows': {'Sedan / Small SUV': 150, 'Large Truck / SUV': 200},
+    'Rear windshield': {'Sedan / Small SUV': 175, 'Large Truck / SUV': 200},
+    'Rear doors and rear windshield': {'Sedan / Small SUV': 300, 'Large Truck / SUV': 350},
+    'All side windows and rear windshield': {'Sedan / Small SUV': 450, 'Large Truck / SUV': 500},
+    'Windshield only': {'Sedan / Small SUV': 200, 'Large Truck / SUV': 225}
+  };
+  const removalRates = {
+    pair: {'Sedan / Small SUV': 60, 'Large Truck / SUV': 60},
+    'sides-rear': {'Sedan / Small SUV': 125, 'Large Truck / SUV': 150}
   };
   const money = new Intl.NumberFormat('en-US', {
     style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 2
@@ -1377,24 +1398,43 @@ main > section { scroll-margin-top: var(--header-height); }
     acknowledgment.required = !frontGlass.hidden;
     if (frontGlass.hidden) acknowledgment.checked = false;
 
+    removalCoverage.disabled = existingFilm.value !== 'Yes';
+    removalCoverage.required = !removalCoverage.disabled;
+    form.querySelector('[data-removal-coverage]').hidden = removalCoverage.disabled;
+    if (removalCoverage.disabled) removalCoverage.value = '';
+
     const hasSelection = Boolean(coverage.value && size.value);
     const base = startingRates[coverage.value]?.[size.value];
-    const estimate = base === undefined ? '' : money.format(base);
+    const windshield = extraWindshield ? startingRates['Windshield only'][size.value] : undefined;
+    const removal = removalRates[removalCoverage.value]?.[size.value];
+    const estimate = base === undefined ? '' : money.format(base + (windshield ?? 0) + (removal ?? 0));
     price.hidden = !estimate;
     price.textContent = estimate ? 'From ' + estimate : '';
+    const items = [];
+    if (estimate && (windshield !== undefined || removal !== undefined)) {
+      items.push('Selected glass: ' + money.format(base));
+      if (windshield !== undefined) items.push('Front windshield: ' + money.format(windshield));
+      if (removal !== undefined) items.push('Old-film removal: ' + money.format(removal));
+    }
+    breakdown.replaceChildren(...items.map(item => {
+      const line = document.createElement('li');
+      line.textContent = item;
+      return line;
+    }));
+    breakdown.hidden = !items.length;
 
     let note = 'Choose your vehicle size and window coverage to see available pricing.';
     if (estimate) {
-      note = 'Drop-off ceramic tint for the selected windows.';
-      if (asksForFront) note += ' Front glass is subject to eligibility review.';
-      if (extraWindshield) note += ' Front windshield pricing is separate.';
-      const existingFilm = field('existing-film').value;
-      if (existingFilm === 'Yes' || existingFilm === 'Not sure') note += ' Old-film removal is quoted separately.';
+      note = 'Drop-off ceramic tint. Final pricing depends on your vehicle and glass condition.';
+      if (asksForFront || extraWindshield) note += ' We’ll confirm front glass eligibility before booking.';
+      if (existingFilm.value === 'Not sure' || (existingFilm.value === 'Yes' && removal === undefined)) {
+        note += ' Old-film removal is priced separately when the scope is unknown.';
+      }
     } else if (hasSelection) {
       note = 'Send your vehicle and coverage details for a drop-off price.';
     }
     message.textContent = note;
-    field('estimate-summary').value = hasSelection ? [price.textContent, note].filter(Boolean).join(' — ') : '';
+    field('estimate-summary').value = hasSelection ? [price.textContent, ...items, note].filter(Boolean).join(' — ') : '';
   }
 
   form.addEventListener('change', update);
