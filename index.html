@@ -264,6 +264,7 @@ main > section { scroll-margin-top: var(--header-height); }
 .package-includes li::marker { color: var(--accent); }
 .package .btn { align-self: stretch; margin-top: .65rem; }
 .clay-grid .package .btn { align-self: flex-start; }
+.package .text-link { align-self: flex-start; font-size: .9rem; }
 
 .service-result {
   display: grid;
@@ -351,6 +352,31 @@ main > section { scroll-margin-top: var(--header-height); }
 .quote-group > .form-note, .quote-group > .btn, .form-followup, .form-followup + .btn { margin-top: .75rem; }
 .quote-contact { grid-column: 1 / -1; margin-top: 0; }
 .quote-contact .quote-fields { max-width: 48rem; }
+#detail-quote-contact { scroll-margin-top: calc(var(--header-height) + 1rem); }
+.exterior-packages, .paint-prep { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.exterior-packages legend { margin-bottom: .55rem; padding: 0; }
+.exterior-choices { display: grid; gap: .5rem; }
+.exterior-choice {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: .55rem;
+  padding: .65rem;
+  border: 1px solid #73747d;
+  border-radius: 4px;
+  background: var(--background);
+  cursor: pointer;
+}
+.exterior-choice:has(input:checked) { border-color: var(--accent); }
+.exterior-choice input { width: 1rem; height: 1rem; margin: .23rem 0 0; accent-color: var(--red); }
+.exterior-choice strong, .exterior-choice small { display: block; }
+.exterior-choice small { color: var(--muted); font-size: .85rem; line-height: 1.4; }
+.exterior-price { color: var(--accent); font-size: .85rem; font-weight: 700; white-space: nowrap; }
+.exterior-extra-title { margin: .85rem 0 .15rem; font-weight: 700; }
+.paint-options { margin-top: .65rem; padding-top: .65rem; border-top: 1px solid var(--line); }
+.paint-options summary { font-size: .925rem; font-weight: 700; cursor: pointer; }
+.paint-options .form-note, .paint-options .quote-fields { margin: .5rem 0; }
+.paint-options .check-row + .form-note { margin-top: -.05rem; margin-left: 1.65rem; }
 .quote-checks { display: grid; margin-top: .75rem; }
 .check-row { display: flex; align-items: flex-start; gap: .6rem; min-height: 2.65rem; padding: .53rem 0; font-size: .925rem; cursor: pointer; }
 .check-row input { flex: 0 0 1.05rem; width: 1.05rem; height: 1.05rem; margin: .22rem 0 0; accent-color: var(--red); }
@@ -676,9 +702,54 @@ main > section { scroll-margin-top: var(--header-height); }
                   </div>
                   <p class="form-note">*For heavy interiors or overlapping package services, we confirm the add-on price in your quote.</p>
                 </fieldset>
-                <fieldset class="quote-group" data-exterior-fields>
-                  <legend>Exterior</legend>
+                <fieldset class="quote-group" data-exterior-fields hidden disabled>
+                  <legend>Exterior Upgrades</legend>
+                  <fieldset class="exterior-packages" data-exterior-packages hidden disabled>
+                    <legend>Choose Your Exterior Package</legend>
+                    <div class="exterior-choices">
+                      <label class="exterior-choice">
+                        <input type="radio" name="exterior-package" value="exterior" checked>
+                        <span><strong>Exterior Wash</strong><small>Hand wash, wheels, tires, and a light protective finish.</small></span>
+                        <span class="exterior-price" data-exterior-price="exterior">From $60</span>
+                      </label>
+                      <label class="exterior-choice">
+                        <input type="radio" name="exterior-package" value="clay-seal">
+                        <span><strong>Clay &amp; Seal</strong><small>Smooth rough paint with iron removal and clay, then add a longer-lasting ceramic sealant.</small></span>
+                        <span class="exterior-price" data-exterior-price="clay-seal">From $185</span>
+                      </label>
+                      <label class="exterior-choice">
+                        <input type="radio" name="exterior-package" value="clay-wax">
+                        <span><strong>Clay &amp; Wax</strong><small>Iron removal and clay, followed by a machine-applied wax for extra gloss.</small></span>
+                        <span class="exterior-price" data-exterior-price="clay-wax">From $225</span>
+                      </label>
+                    </div>
+                  </fieldset>
+                  <p class="exterior-extra-title">Exterior Add-Ons</p>
+                  <label class="check-row"><input type="checkbox" name="trim-restoration" value="Yes"> Restore faded exterior trim <span>$140</span></label>
+                  <label class="check-row"><input type="checkbox" name="headlight-restoration" value="Yes"> Restore cloudy headlights <span>$100</span></label>
                   <label class="check-row"><input type="checkbox" name="engine-bay-cleaning" value="Yes"> Engine bay cleaning <span>$50</span></label>
+                  <label class="check-row"><input type="checkbox" name="truck-bed-cleaning" value="Yes"> Truck bed cleaning (pickups only) <span>$75</span></label>
+                  <label class="check-row"><input type="checkbox" name="wheel-ceramic-coating" value="Yes"> Ceramic coating for all four wheels <span>$350</span></label>
+                  <details class="paint-options">
+                    <summary>Clay, Ceramic Sealant &amp; Paint Correction</summary>
+                    <p class="form-note" data-paint-included hidden>Your package already includes paint decontamination and a protective finish.</p>
+                    <fieldset class="paint-prep" data-paint-prep aria-label="Paint preparation and protection">
+                      <div class="quote-fields">
+                        <label class="quote-full">Paint Preparation
+                          <select name="paint-preparation" aria-describedby="paint-preparation-note paint-preparation-price">
+                            <option value="">No additional paint prep</option>
+                            <option value="clay">Clay bar treatment</option>
+                            <option value="decontamination">Full paint decontamination (iron removal + clay)</option>
+                          </select>
+                        </label>
+                      </div>
+                      <p class="form-note" id="paint-preparation-note">Clay lifts bonded grit from the paint. Full decontamination also removes embedded iron particles. <strong id="paint-preparation-price">Custom quote.</strong></p>
+                      <label class="check-row"><input type="checkbox" name="ceramic-sealant" value="Yes"> Upgrade to ceramic paint sealant <span>Custom quote</span></label>
+                    </fieldset>
+                    <label class="check-row"><input type="checkbox" name="one-step-correction" value="Yes" aria-describedby="one-step-note"> One-step paint correction <span>Custom quote</span></label>
+                    <p class="form-note" id="one-step-note">Machine polishing to reduce light swirls and restore gloss.</p>
+                    <p class="form-note"><a class="text-link" href="#coatings">Compare correction and ceramic coating packages</a></p>
+                  </details>
                 </fieldset>
               </div>
               <div class="estimate-card">
@@ -693,8 +764,9 @@ main > section { scroll-margin-top: var(--header-height); }
                 </div>
                 <a class="btn outline" data-detail-book target="_blank" rel="noopener" hidden>Book This Package in Square</a>
                 <p class="form-note form-followup" data-detail-book-note hidden>Select the same vehicle size in Square to see availability and any deposit due at checkout.</p>
+                <a class="btn" href="#detail-quote-contact" data-detail-request hidden>Request This Quote</a>
               </div>
-              <fieldset class="quote-group quote-contact">
+              <fieldset class="quote-group quote-contact" id="detail-quote-contact">
                 <legend>Request Your Quote</legend>
                 <div class="quote-fields">
                   <label>Name<input name="customer-name" autocomplete="name" maxlength="100" required></label>
@@ -731,6 +803,7 @@ main > section { scroll-margin-top: var(--header-height); }
                 <li>Exterior glass and protective finish</li>
               </ul>
               <a class="btn" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/4RI4EL562QD26SFIQ4FMS73X" target="_blank" rel="noopener">Book Exterior Wash</a>
+              <a class="text-link" href="#detail-estimate" data-estimate-package="exterior">Customize Your Wash</a>
             </div>
           </article>
           <article class="package">
@@ -772,6 +845,7 @@ main > section { scroll-margin-top: var(--header-height); }
                 <li>Ceramic sealant with up to 8 months of protection</li>
               </ul>
               <a class="btn" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/WG2SEUZU3QXTJLILWJAS6DR2" target="_blank" rel="noopener">Book Clay &amp; Seal</a>
+              <a class="text-link" href="#detail-estimate" data-estimate-package="clay-seal">Estimate Clay &amp; Seal</a>
             </div>
           </article>
           <article class="package">
@@ -784,6 +858,7 @@ main > section { scroll-margin-top: var(--header-height); }
                 <li>Machine-applied wax</li>
               </ul>
               <a class="btn" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/UDRLXL7JZKZSFYN6NNSALISV" target="_blank" rel="noopener">Book Clay &amp; Wax</a>
+              <a class="text-link" href="#detail-estimate" data-estimate-package="clay-wax">Estimate Clay &amp; Wax</a>
             </div>
           </article>
         </div>
@@ -812,7 +887,7 @@ main > section { scroll-margin-top: var(--header-height); }
               <tr><th scope="row"><a class="text-link" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/53BU2OHD3WF3M2UWXXLNUE3K" target="_blank" rel="noopener">Four-Wheel Ceramic Coating</a></th><td>$350</td></tr>
             </tbody>
           </table>
-          <p class="form-note">Truck bed cleaning is $75 and trim restoration is $140. To add either to your detail, include it in your estimate request.</p>
+          <p class="form-note"><a class="text-link" href="#detail-estimate" data-estimate-package="exterior">Get an exterior estimate with add-ons</a></p>
         </details>
 
         <aside class="service-result" id="featured-result" aria-labelledby="featured-result-title">
@@ -1260,28 +1335,44 @@ main > section { scroll-margin-top: var(--header-height); }
   });
   const packages = {
     exterior: {name: 'Exterior Wash', small: 60, large: 95, url: 'https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/4RI4EL562QD26SFIQ4FMS73X'},
+    'clay-seal': {name: 'Clay & Seal', small: 185, large: 230, includesPaintPrep: true, url: 'https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/WG2SEUZU3QXTJLILWJAS6DR2'},
+    'clay-wax': {name: 'Clay & Wax', small: 225, large: 280, includesPaintPrep: true, url: 'https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/UDRLXL7JZKZSFYN6NNSALISV'},
     express: {name: 'Express Detail', small: 100, large: 150, url: 'https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/7UXBQWMNPJPBYH6SEAGYPWIZ'},
     signature: {name: 'Signature Detail', small: 210, large: 250, url: 'https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/TSRAJGC7LDS7LLMLBFIZ7VVA'},
-    premium: {name: 'Premium Detail', small: 290, large: 350, url: 'https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/PRT2TQX777G7J3RQHBNDJCLL'},
+    premium: {name: 'Premium Detail', small: 290, large: 350, includesPaintPrep: true, url: 'https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/PRT2TQX777G7J3RQHBNDJCLL'},
     interior: {name: 'Deep Interior Detail', small: 210, large: 260, url: 'https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/PORWL7MNRQH7PJWWWMENQIUU'}
   };
-  const addOns = [
+  const interiorAddOns = [
     {field: 'seat-carpet-extraction', name: 'Cloth seat shampoo & carpet extraction', price: 100, reviewDeepClean: true},
     {field: 'leather-conditioning', name: 'Leather conditioning', price: 35},
     {field: 'pet-hair-removal', name: 'Pet hair removal', price: 35},
     {field: 'odor-removal', name: 'Odor removal', price: 75},
     {field: 'steam-cleaning', name: 'Steam cleaning', price: 50, reviewDeepClean: true},
-    {field: 'engine-bay-cleaning', name: 'Engine bay cleaning', price: 50},
     {field: 'upholstery-review', name: 'Extra seat or carpet cleaning', price: null}
   ];
+  const exteriorAddOns = [
+    {field: 'trim-restoration', name: 'Exterior trim restoration', price: 140},
+    {field: 'headlight-restoration', name: 'Headlight restoration', price: 100},
+    {field: 'engine-bay-cleaning', name: 'Engine bay cleaning', price: 50},
+    {field: 'truck-bed-cleaning', name: 'Truck bed cleaning', price: 75},
+    {field: 'wheel-ceramic-coating', name: 'Four-wheel ceramic coating', price: 350},
+    {field: 'ceramic-sealant', name: 'Ceramic paint sealant', price: null},
+    {field: 'one-step-correction', name: 'One-step paint correction', price: null}
+  ];
+  const prepNames = {clay: 'Clay bar treatment', decontamination: 'Full paint decontamination (iron removal + clay)'};
 
   const field = name => fields.namedItem(name);
+  const detailEstimator = document.getElementById('detail-estimate');
+  const exteriorPrices = form.querySelectorAll('[data-exterior-price]');
+  const paintIncluded = form.querySelector('[data-paint-included]');
   const result = form.querySelector('[data-detail-result]');
   const message = result.querySelector('[data-detail-message]');
   const lines = result.querySelector('[data-detail-lines]');
   const totals = result.querySelector('[data-detail-totals]');
   const book = form.querySelector('[data-detail-book]');
   const bookNote = form.querySelector('[data-detail-book-note]');
+  const requestQuote = form.querySelector('[data-detail-request]');
+  const isSelected = ({field: name}) => field(name).checked && !field(name).matches(':disabled');
 
   function toggleGroup(selector, active) {
     const group = form.querySelector(selector);
@@ -1309,8 +1400,26 @@ main > section { scroll-margin-top: var(--header-height); }
     const condition = field('interior-condition').value;
     const seat = field('seat-material').value;
     const hasInterior = scope === 'both' || scope === 'interior';
+    const hasExterior = scope === 'both' || scope === 'exterior';
+    let service = scope;
+    if (scope === 'both') service = {light: 'express', moderate: 'signature', heavy: 'premium', unsure: 'signature'}[condition];
+    if (scope === 'exterior') service = field('exterior-package').value || 'exterior';
+    const plan = packages[service];
+    const includesPaintPrep = Boolean(plan?.includesPaintPrep);
+    const requestsCorrection = hasExterior && field('one-step-correction').checked;
+    const canAddPaintPrep = hasExterior && !includesPaintPrep && !requestsCorrection;
     toggleGroup('[data-interior-fields]', hasInterior);
-    toggleGroup('[data-exterior-fields]', scope === 'both' || scope === 'exterior');
+    toggleGroup('[data-exterior-fields]', hasExterior);
+    toggleGroup('[data-exterior-packages]', scope === 'exterior');
+    toggleGroup('[data-paint-prep]', canAddPaintPrep);
+    paintIncluded.hidden = !hasExterior || canAddPaintPrep;
+    paintIncluded.textContent = requestsCorrection
+      ? 'Nathan will include any paint prep and protection needed for the correction in your quote.'
+      : 'Your package already includes paint decontamination and a protective finish.';
+    for (const label of exteriorPrices) {
+      const exteriorPlan = packages[label.dataset.exteriorPrice];
+      label.textContent = size ? currency.format(exteriorPlan[size]) : 'From ' + currency.format(exteriorPlan.small);
+    }
     field('interior-condition').required = hasInterior;
     field('seat-material').required = hasInterior;
     toggleAddOn('[data-shampoo]', 'seat-carpet-extraction', seat === 'cloth');
@@ -1322,6 +1431,7 @@ main > section { scroll-margin-top: var(--header-height); }
     totals.hidden = true;
     book.hidden = true;
     bookNote.hidden = true;
+    requestQuote.hidden = true;
     book.removeAttribute('href');
     field('estimate-summary').value = '';
     field('estimated-total').value = '';
@@ -1332,22 +1442,21 @@ main > section { scroll-margin-top: var(--header-height); }
       return;
     }
 
-    let service = scope;
-    if (scope === 'both') {
-      service = {light: 'express', moderate: 'signature', heavy: 'premium', unsure: 'signature'}[condition];
-    }
-    const plan = packages[service];
     const deepClean = service === 'interior' || service === 'premium';
     const needsConditionReview = hasInterior && (condition === 'heavy' || condition === 'unsure');
-    const requested = addOns.filter(({field: name}) => field(name).checked && !field(name).matches(':disabled'));
+    const requested = interiorAddOns.filter(isSelected).map(addOn => ({
+      name: addOn.name,
+      price: needsConditionReview || (deepClean && addOn.reviewDeepClean) ? null : addOn.price
+    }));
+    requested.push(...exteriorAddOns.filter(isSelected));
+    const prep = field('paint-preparation');
+    if (prep.value && canAddPaintPrep) requested.push({name: prepNames[prep.value], price: null});
     let total = plan[size];
     let needsReview = needsConditionReview;
     addLine(plan.name, currency.format(total));
     const summary = [plan.name + ': ' + currency.format(total)];
     for (const addOn of requested) {
-      const needsAddOnReview = addOn.price === null ||
-        (hasInterior && needsConditionReview && addOn.field !== 'engine-bay-cleaning') ||
-        (deepClean && addOn.reviewDeepClean);
+      const needsAddOnReview = addOn.price === null;
       const price = needsAddOnReview ? 'Custom quote' : currency.format(addOn.price);
       if (needsAddOnReview) needsReview = true;
       else total += addOn.price;
@@ -1370,6 +1479,8 @@ main > section { scroll-margin-top: var(--header-height); }
       book.href = plan.url;
       book.hidden = false;
       bookNote.hidden = false;
+    } else {
+      requestQuote.hidden = false;
     }
 
     field('estimate-summary').value = summary.join('; ') + (needsReview ? '; Review required' : '');
@@ -1380,11 +1491,21 @@ main > section { scroll-margin-top: var(--header-height); }
   form.addEventListener('change', update);
   form.addEventListener('submit', update);
   window.addEventListener('pageshow', update);
+  if (window.location.hash === '#detail-estimate') detailEstimator.open = true;
   update();
 
-  document.querySelector('a[href="#detail-estimate"]').addEventListener('click', () => {
-    document.getElementById('detail-estimate').open = true;
-  });
+  for (const link of document.querySelectorAll('a[href="#detail-estimate"]')) {
+    link.addEventListener('click', () => {
+      detailEstimator.open = true;
+      if (link.dataset.estimatePackage) {
+        field('service-scope').value = 'exterior';
+        field('exterior-package').value = link.dataset.estimatePackage;
+        update();
+      }
+      field('vehicle-size').focus({preventScroll: true});
+    });
+  }
+  requestQuote.addEventListener('click', () => field('customer-name').focus({preventScroll: true}));
 })();
 
 (() => {
