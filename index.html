@@ -1,212 +1,1037 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0b0c"><meta name="description" content="N8 Detailz — professional mobile detailing, paint correction, and ceramic coatings in Los Angeles and Orange County."><title>N8 Detailz | Premium Mobile Auto Detailing</title><style>
-:root{--bg:#0b0b0c;--panel:#171719;--muted:#aaa;--red:#d21d28}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}header{position:sticky;top:0;z-index:10;background:#090909ed;backdrop-filter:blur(12px);border-bottom:1px solid #292929;display:flex;align-items:center;justify-content:space-between;padding:17px max(5%,calc((100% - 1200px)/2));gap:20px}.logo{display:inline-flex;align-items:center}.logo img{display:block;width:130px;height:auto;max-height:58px;object-fit:contain}.logo span{color:var(--red)}nav{display:flex;gap:24px;font-size:13px;color:#ddd}nav a:hover{color:#fff}.btn{display:inline-block;background:var(--red);padding:15px 23px;font-weight:800;font-size:12px;letter-spacing:1.3px;text-transform:uppercase;border:1px solid var(--red)}.btn:hover{background:#aa111d}.btn.outline{background:transparent;border-color:#888}.hero{min-height:690px;display:flex;align-items:center;position:relative;background:linear-gradient(90deg,#080808ed 0%,#0808089e 46%,#08080850 100%),url('images/car1.webp') center 54%/cover}.hero-inner{width:min(1200px,90%);margin:auto}.eyebrow{color:#f14b54;text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:800}h1{font-size:clamp(45px,7vw,95px);line-height:.98;letter-spacing:-3px;max-width:850px;margin:23px 0}h1 em{font-style:normal;color:#e2e2e2}.hero p{color:#ddd;font-size:17px;line-height:1.7;max-width:550px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.wrap{width:min(1200px,90%);margin:auto}section{padding:90px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:30px}.section-head h2{font-size:clamp(31px,4vw,50px);margin:10px 0 0;letter-spacing:-1px}.intro{color:#b8b8b8;max-width:650px;line-height:1.7}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.service{background:var(--panel);border:1px solid #292929;overflow:hidden}.service img{width:100%;height:245px;object-fit:cover}.service-content{padding:24px}.service h3{margin:0 0 10px;font-size:23px}.service p{color:#b8b8b8;line-height:1.65;font-size:14px;min-height:68px}.service small{color:#f36b72;text-transform:uppercase;letter-spacing:1px;font-weight:700}.service .btn{margin-top:16px}.dark{background:#121214}.feature{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:60px}.feature img{width:100%;height:500px;object-fit:cover}.feature h2{font-size:clamp(34px,4vw,60px);line-height:1.08;margin:15px 0}.feature p{color:#bbb;line-height:1.8}.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.gallery img{width:100%;height:280px;object-fit:cover;transition:transform .3s}.gallery img:hover{transform:scale(1.025)}.center{text-align:center}.cta{background:linear-gradient(120deg,#151515,#290e11);text-align:center}.cta h2{font-size:clamp(34px,5vw,62px);margin:15px 0}.cta p{color:#ccc;line-height:1.7}footer{padding:38px 5%;border-top:1px solid #333;color:#aaa;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;font-size:13px}.tag{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.tag span{border:1px solid #555;padding:10px 12px;color:#ddd;font-size:12px}.mobile-book{display:none}@media(max-width:850px){nav{display:none}.hero{min-height:660px;background-position:58% center}.grid{grid-template-columns:1fr 1fr}.feature{grid-template-columns:1fr;gap:25px}.feature img{height:380px}.gallery{grid-template-columns:repeat(2,1fr)}.mobile-book{display:block}}@media(max-width:570px){header{padding:13px 5%}.logo img{width:105px}header .btn{padding:12px 13px;font-size:10px}.hero{min-height:600px;background:linear-gradient(0deg,#090909 0%,#090909a8 43%,#09090942 100%),url('images/car1.webp') center/cover}.hero h1{letter-spacing:-2px}.hero p{font-size:15px}.grid{grid-template-columns:1fr}.service img{height:270px}.service p{min-height:0}.gallery img{height:195px}section{padding:65px 0}.section-head{display:block}.feature img{height:310px}.mobile-book{position:fixed;bottom:14px;right:14px;z-index:15;box-shadow:0 4px 25px #0009}}
-.clay-services{margin-top:16px;grid-template-columns:repeat(2,minmax(0,1fr))}section[id]{scroll-margin-top:95px}@media(max-width:570px){.clay-services{grid-template-columns:1fr}}
-
-.tint-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:clamp(24px,5vw,64px);align-items:start}
-.tint-layout h2{font-size:clamp(31px,4vw,50px);margin:0;letter-spacing:-1px}
-.tint-form{background:var(--panel);border:1px solid #393939;padding:clamp(18px,4vw,32px)}
-.tint-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.tint-fields label{display:grid;gap:7px;align-content:start;font-size:14px;font-weight:700}
-.tint-fields :is(input,select,textarea){width:100%;min-height:44px;background:#0b0b0c;border:1px solid #737373;border-radius:0;padding:10px;color:#fff;font:inherit;font-size:16px;font-weight:400;color-scheme:dark}
-.tint-fields textarea{resize:vertical}
-.tint-form :focus-visible{outline:2px solid #f36b72;outline-offset:3px}
-.tint-full{grid-column:1/-1}
-.form-note{font-size:14px;color:#ccc;line-height:1.5;margin:0 0 16px}
-.tint-fields+.form-note{margin-top:18px}
-.tint-form button{cursor:pointer;color:#fff}
-@media(max-width:850px){.tint-layout{grid-template-columns:1fr}}
-@media(max-width:570px){.tint-fields{grid-template-columns:1fr}}
-.review-consent{display:flex;align-items:flex-start;gap:10px;margin:18px 0;color:#ddd;font-size:14px;line-height:1.5}.review-consent input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:#d21d28}nav{gap:clamp(10px,1.5vw,24px);align-items:center}
-
-:root{--bg:#101011;--panel:#19191b;--red:#b91625}
-body{font-family:Arial,Helvetica,sans-serif}
-:focus-visible{outline:2px solid #ff6571;outline-offset:4px}
-header{padding-block:12px;min-height:70px}
-.logo img{width:108px;max-height:46px}
-.btn{border-radius:5px;letter-spacing:.055em;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:10px}
-.btn.outline{border-color:#76767a}
-.btn.outline:hover{background:#242426}
-.hero{background:none;position:relative;display:grid;grid-template-columns:1fr .95fr;min-height:0;padding:0;margin:auto;width:min(1200px,90%);align-items:stretch}
-.hero-copy{padding:clamp(38px,8vw,100px) clamp(16px,5vw,72px) clamp(38px,7vw,82px) 0;align-self:center}
-.hero-copy>.eyebrow{font-size:12px;line-height:1.5;color:#ff6874;letter-spacing:.13em;margin:0}
-.hero h1{font-size:clamp(44px,5.8vw,86px);letter-spacing:-.062em;line-height:.99;margin:19px 0}
-.hero h1 em{color:#d1d1d5}
-.hero-copy>p:not(.eyebrow){margin:0;max-width:435px}
-.hero-media{margin:0;position:relative;min-height:470px;background:#202023;overflow:hidden;border-radius:0 0 8px 8px}
-.hero-media img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:50% 58%}
-.hero-facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px 19px;padding:0;margin:25px 0 0;color:#ccc;font-size:13px;line-height:1.5}
-.hero-facts li::before{content:"";display:inline-block;background:#f05c68;width:6px;height:6px;border-radius:50%;vertical-align:2px;margin-right:8px}
-section:not(.hero){padding-block:clamp(50px,7vw,90px)}
-.section-head{margin-bottom:22px}
-.section-head h2,.feature h2,.tint-layout h2,.cta h2{letter-spacing:-.035em}
-.section-head .intro{margin:0;max-width:420px}
-.service{border:1px solid #39393c;border-radius:7px}
-.service-content{padding:22px}
-.service h3{margin-top:7px}
-.service p{min-height:0;margin-bottom:4px}
-.service img{display:block}
-.grid:not(.clay-services) .service{display:flex;flex-direction:column}
-.grid:not(.clay-services) .service-content{display:flex;flex-direction:column;flex:1;align-items:flex-start}
-.grid:not(.clay-services) .service p{flex:1}
-.feature img,.gallery img{border-radius:6px}
-.gallery-featured{grid-template-columns:repeat(3,minmax(0,1fr))}
-.more-work{margin-top:16px}
-.more-work summary{cursor:pointer;display:list-item;width:max-content;max-width:100%;padding:12px 14px;border:1px solid #76767a;border-radius:5px;font-weight:700}
-.more-work .gallery{margin-top:16px}
-.tint-form{border-radius:7px}
-.cta{background:#211417;border-top:1px solid #463035}
-@media(max-width:850px){
-.hero-media{min-height:410px}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0e10">
+  <meta name="description" content="Mobile auto detailing, paint correction, ceramic coatings, ceramic window tint, and paint protection film in Los Angeles and Orange County. Get an estimate or book online.">
+  <title>N8 Detailz | Mobile Auto Detailing in Los Angeles &amp; Orange County</title>
+  <style>
+:root {
+  color-scheme: dark;
+  --background: #0d0e10;
+  --panel: #191a1d;
+  --band: #141518;
+  --line: #36373d;
+  --text: #faf9f8;
+  --muted: #c4c4cb;
+  --red: #bd192d;
+  --red-hover: #a61325;
+  --accent: #ff7884;
+  --radius: 6px;
+  --gutter: clamp(1rem, 5vw, 4.5rem);
+  --header-height: 4.75rem;
 }
-@media(max-width:650px){
-.hero{grid-template-columns:1fr}
-.hero-copy{padding:36px 0 24px}
-.hero h1{font-size:clamp(42px,9.5vw,62px)}
-.hero-media{min-height:clamp(225px,68vw,420px);border-radius:7px}
-.hero-facts{margin-top:19px}
-.section-head .intro{margin-top:9px}
-.gallery-featured{grid-template-columns:repeat(2,minmax(0,1fr))}
-footer{padding-bottom:78px}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gallery img{transition:none}}
 
-.hero{display:grid;grid-template-columns:1fr;align-items:center;isolation:isolate;width:100%;min-height:clamp(540px,68vh,760px);scroll-margin-top:70px;background:#111}
-.hero-copy{position:relative;z-index:1;width:min(1200px,90%);margin-inline:auto;padding:clamp(60px,8vw,118px) 0}
-.hero-media{position:absolute;z-index:-1;inset:0;min-height:0;border-radius:0}
-.hero-media img{object-position:50% 60%}
-.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,9,.97) 0%,rgba(8,8,9,.88) 27%,rgba(8,8,9,.57) 53%,rgba(8,8,9,.06) 100%),linear-gradient(0deg,rgba(8,8,9,.35),transparent 42%)}
-.hero h1 em{color:#f3f3f5}
-.hero .btn.outline{background:#151517;border-color:#a2a2a7}
-.hero .btn.outline:hover{background:#29292c}
-.hero-facts{color:#eee}
-@media(max-width:650px){
-  .hero{align-items:end;min-height:570px}
-  .hero-copy{padding:120px 0 38px}
-  .hero-media img{object-position:50% 55%}
-  .hero-media::after{background:linear-gradient(0deg,rgba(8,8,9,.97) 0%,rgba(8,8,9,.91) 32%,rgba(8,8,9,.53) 66%,rgba(8,8,9,.10) 100%)}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
 }
-#about .mobile-setup-photo{display:block;width:100%;height:auto;border-radius:6px}section.interior-work{padding:0;margin:0 0 28px}.interior-work h3{font-size:24px;margin:0 0 15px}.interior-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.interior-grid figure{margin:0;overflow:hidden;border:1px solid #39393c;border-radius:7px;background:var(--panel)}.interior-grid :is(img,video){display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:#080809}.interior-grid video{object-fit:contain}.interior-grid figcaption{padding:12px;color:#ddd;font-size:14px}@media(max-width:570px){.interior-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.interior-grid figure:last-child{grid-column:1/-1;width:min(100%,320px);justify-self:center}}header nav{flex-wrap:wrap;justify-content:center;row-gap:6px}header>.btn{white-space:nowrap}
-header .logo img{width:154px;max-height:62px}
-#home{scroll-margin-top:90px}
-.results-gallery{margin-top:36px}
-.results-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-.results-heading h3{font-size:24px;margin:0}
-.results-controls:not([hidden]){display:flex;gap:8px}
-.results-controls button{background:#19191b;color:white;border:1px solid #737377;border-radius:5px;min-width:44px;min-height:44px;font-size:21px;cursor:pointer}
-.results-controls button:disabled{opacity:.4;cursor:default}
-.results-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 28px)/3);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-color:#777 #232325;padding-bottom:12px}
-.results-track figure{margin:0;scroll-snap-align:start}
-.results-track img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
-.contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
-.contact-grid h3{margin:0 0 10px}
-.contact-grid p{color:#ccc;line-height:1.65;margin:0 0 12px}
-.contact-grid p a{text-decoration:underline;text-underline-offset:3px}
-.contact-grid .actions{margin-top:16px}
-@media(max-width:850px){header .logo img{width:135px;max-height:54px}.results-track{grid-auto-columns:calc((100% - 14px)/2)}}
-@media(max-width:650px){.contact-grid{grid-template-columns:1fr}.results-track{grid-auto-columns:82%}}
+[hidden] { display: none !important; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+figure { margin: 0; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.05; }
+h2 { font-size: clamp(2.05rem, 4.45vw, 3.85rem); letter-spacing: -.055em; text-wrap: balance; }
+h3 { font-size: clamp(1.2rem, 2.1vw, 1.7rem); letter-spacing: -.035em; }
+main > section { scroll-margin-top: var(--header-height); }
+.wrap { width: min(1200px, calc(100% - var(--gutter) * 2)); margin-inline: auto; }
+.band { background: var(--band); }
+.section { padding-block: clamp(3rem, 6vw, 5.75rem); border-top: 1px solid var(--line); }
+.section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: clamp(1.4rem, 3vw, 2.5rem);
+}
+.section-head p { max-width: 34ch; }
+.section-copy, .intro { color: var(--muted); }
+.section-copy { display: grid; gap: 1rem; }
+.section-copy h2 { color: var(--text); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin-top: .5rem; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.85rem;
+  padding: .58rem 1.15rem;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: var(--red);
+  color: #fff;
+  font-size: .925rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+.btn:hover { background: var(--red-hover); }
+.btn.outline { background: transparent; border-color: #797a83; }
+.btn.outline:hover { background: #ffffff15; border-color: #d8d8df; }
+.text-link {
+  width: fit-content;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .27em;
+}
+.text-link:hover { color: var(--accent); }
+.skip-link {
+  position: fixed;
+  top: .5rem;
+  left: .5rem;
+  z-index: 20;
+  padding: .65rem 1rem;
+  background: var(--text);
+  color: var(--background);
+  transform: translateY(-150%);
+}
+.skip-link:focus { transform: none; }
 
-header .logo{position:relative;display:block;width:132px;height:58px;overflow:hidden;flex:0 0 auto}
-header .logo img{position:absolute;inset:50% auto auto 0;transform:translateY(-50%);width:100%;height:auto;max-height:none;mix-blend-mode:screen}
-.service .package-fit{flex:0;margin:9px 0 0}
-.package-includes{color:#ccc;font-size:14px;line-height:1.55;padding-left:18px;margin:8px 0 0}
-.grid:not(.clay-services) .package-includes{flex:1}
-.service-result{display:grid;grid-template-columns:180px 1fr;align-items:center;gap:clamp(16px,4vw,40px);margin-top:26px;padding:18px;border:1px solid #39393c;border-radius:7px;background:var(--panel);scroll-margin-top:100px}
-.service-result figure{margin:0}
-.service-result video{display:block;width:100%;height:220px;object-fit:contain;background:#080809;border-radius:5px}
-.service-result h3{margin:0;font-size:24px}
-.service-result p{line-height:1.55;color:#ccc}
-.expand-form>summary{cursor:pointer;display:inline-flex;list-style:none}
-.expand-form>summary::-webkit-details-marker{display:none}
-.expand-form>summary::after{content:"+";font-size:18px;line-height:1}
-.expand-form[open]>summary::after{content:"−"}
-.expand-form[open]>summary{margin-bottom:12px}
-.interior-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:780px}
-.gallery-video-link a{text-decoration:underline;text-underline-offset:3px}
-@media(max-width:650px){header .logo{width:106px;height:48px}.service-result{grid-template-columns:minmax(105px,35%) 1fr;gap:12px;padding:12px}.service-result video{height:185px}.interior-grid figure:last-child{grid-column:auto;width:auto;justify-self:stretch}}
-.hero h1{font-size:clamp(40px,5.2vw,74px)}@media(max-width:650px){.hero h1{font-size:clamp(37px,8.8vw,55px)}}.package-guide{margin:0 0 22px;padding:18px;border:1px solid #39393c;border-radius:7px;background:#18181a}.package-guide h3{margin:0 0 12px;font-size:20px}.package-guide>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.package-guide a{display:grid;gap:5px;padding:12px;border:1px solid #4a4a4e;border-radius:5px}.package-guide a:hover{border-color:#ff6874}.package-guide span{font-size:14px;color:#ccc}@media(max-width:650px){.package-guide>div{grid-template-columns:1fr}}</style></head><body><header><a href="#home" class="logo" aria-label="N8 Detailz home"><img src="images/n8-logo.jpg" alt="N8 Detailz logo"></a><nav aria-label="Main navigation"><a href="#about">About</a><a href="#services">Our Services</a><a href="#coatings">Paint Correction &amp; Ceramic Coating</a><a href="#tint">Window Tint</a><a href="#gallery">Our Work</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav><a class="btn" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services?buttonTextColor=ffffff&amp;color=212121&amp;locale=en&amp;referrer=so" target="_blank" rel="noopener">Book Now</a></header><main><section class="hero" id="home" aria-labelledby="hero-title">
-<div class="hero-copy">
-  
-  <h1 id="hero-title">Mobile Auto Detailing<br><em>in Los Angeles &amp; Orange County</em></h1>
-  <p>N8 Detailz brings interior and exterior detailing, paint correction, and ceramic coatings to your home or workplace.</p>
-  <div class="actions"><a class="btn" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services?buttonTextColor=ffffff&amp;color=212121&amp;locale=en&amp;referrer=so" target="_blank" rel="noopener">Book Online</a><a class="btn outline" href="#services">Our Services</a></div>
-  <ul class="hero-facts"><li>Licensed &amp; Insured</li><li>Certified Ceramic Coating Installer</li></ul>
-</div>
-<figure class="hero-media"><img src="images/car1.webp" alt="Red sports car detailed by N8 Detailz" fetchpriority="high"></figure>
-</section>
-<section class="dark" id="about" aria-labelledby="about-title">
-  <div class="wrap feature">
-    <div>
-      <h2 id="about-title">About N8 Detailz</h2>
-      <p>I’m Nathan, the owner of N8 Detailz. I started detailing out of my mom’s cars. Since then, I’ve personally detailed hundreds of vehicles across LA and built out my own van to bring professional detailing to homes and workplaces across Los Angeles and Orange County.</p>
-      <p>I carry my own spot-free water and run my detailing equipment on a power bank to keep noise down. You don’t need to provide anything.</p>
-      <div class="actions"><a class="btn" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services?buttonTextColor=ffffff&amp;color=212121&amp;locale=en&amp;referrer=so" target="_blank" rel="noopener">Book Your Detail</a></div>
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #0c0d0ff7;
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(.7rem, 2vw, 1.65rem);
+  min-height: var(--header-height);
+}
+.logo { position: relative; display: block; width: 8.15rem; height: 3.35rem; overflow: hidden; }
+.logo img {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  height: auto;
+  transform: translateY(-50%);
+  mix-blend-mode: screen;
+}
+.desktop-nav { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .25rem clamp(.65rem, 1.5vw, 1.4rem); }
+.desktop-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.desktop-nav a:hover { color: var(--text); }
+.header-book { white-space: nowrap; }
+.mobile-nav { display: none; }
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(34rem, 68svh, 46rem);
+  background: #0c0d0f;
+}
+.hero-photo { position: absolute; z-index: -2; inset: 0 0 0 26%; overflow: hidden; }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 56%; filter: brightness(1.1); }
+.hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #0c0d0f 0%, #0c0d0f 24%, #0c0d0fed 32%, #0c0d0f91 50%, #0c0d0f24 76%, #0c0d0f22 100%),
+    linear-gradient(0deg, #0c0d0fa8 0%, transparent 38%);
+  content: "";
+}
+.hero-copy { padding-block: clamp(3rem, 7vw, 6rem); }
+.hero h1 { width: fit-content; max-width: 100%; margin-bottom: 1.3rem; }
+.hero-title-main {
+  display: block;
+  font-size: clamp(3.6rem, 7.5vw, 6.6rem);
+  font-weight: 800;
+  letter-spacing: -.072em;
+  line-height: .92;
+}
+.hero-location {
+  display: block;
+  margin-top: .85rem;
+  color: #efedef;
+  font-size: clamp(1.15rem, 2.25vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+.hero-copy p { max-width: 42ch; color: #e0dfe5; font-size: clamp(1rem, 1.4vw, 1.15rem); }
+.hero-copy .actions { margin-top: 1.4rem; }
+.hero-copy .btn { min-height: 3.1rem; padding-inline: 1.25rem; }
+.hero-copy .outline { background: #0d0e1075; }
+.hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1.15rem;
+  padding: 0;
+  margin: 1.35rem 0 0;
+  color: #e1e0e5;
+  font-size: .875rem;
+  list-style: none;
+}
+.hero-facts li { display: inline-flex; align-items: center; gap: .6em; }
+.hero-facts li::before {
+  width: .63em;
+  height: .37em;
+  border-left: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: translateY(-20%) rotate(-45deg);
+  content: "";
+}
+
+.feature {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(1.4rem, 5.5vw, 5.25rem);
+}
+.feature figure { overflow: hidden; border-radius: var(--radius); background: var(--panel); }
+.feature img { width: 100%; height: auto; }
+.coating-photo img { aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 57%; }
+.feature .section-copy p { max-width: 58ch; }
+.coating-options { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.coating-options li {
+  border: 1px solid #54555c;
+  border-radius: 4px;
+  padding: .32rem .65rem;
+  color: var(--text);
+  font-size: .875rem;
+}
+
+.package-guide {
+  display: grid;
+  grid-template-columns: minmax(9rem, .85fr) minmax(0, 3fr);
+  align-items: center;
+  margin-bottom: 1.4rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--red);
+  border-radius: var(--radius);
+  background: var(--band);
+}
+.package-guide h3 { padding: 1.05rem; font-size: 1.12rem; line-height: 1.25; }
+.guide-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.guide-options a { display: grid; align-content: center; padding: .85rem 1rem; border-left: 1px solid var(--line); }
+.guide-options a:hover { background: #292a2f; }
+.guide-options a:focus-visible { outline-offset: -3px; }
+.guide-options span { color: var(--muted); font-size: .875rem; }
+.package-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
+.clay-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: .9rem; }
+.package {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.package-image { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 60%; }
+.package-content { display: flex; flex: 1; flex-direction: column; gap: .68rem; padding: clamp(1rem, 2.2vw, 1.65rem); }
+.package-rate {
+  display: flex;
+  align-items: baseline;
+  gap: .4rem;
+  color: var(--muted);
+  font-size: .875rem;
+}
+.package-rate strong { color: var(--accent); font-size: 1.28rem; line-height: 1; }
+.package-fit { color: var(--muted); }
+.package-includes { flex: 1; margin: 0; padding-left: 1.02rem; color: #e2e1e5; font-size: .925rem; }
+.package-includes li::marker { color: var(--accent); }
+.package .btn { align-self: stretch; margin-top: .65rem; }
+.clay-grid .package .btn { align-self: flex-start; }
+
+.service-result {
+  display: grid;
+  grid-template-columns: minmax(8rem, 11rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.7rem);
+  margin-top: 1.4rem;
+  padding: clamp(.85rem, 2.4vw, 1.4rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--band);
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+.service-result video {
+  display: block;
+  width: 100%;
+  height: clamp(12rem, 20vw, 14.5rem);
+  object-fit: contain;
+  border-radius: 4px;
+  background: #08090a;
+}
+.service-result p { margin: .6rem 0 .85rem; color: var(--muted); }
+
+.action-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.2rem, 5vw, 4.6rem);
+}
+.action-layout h2 { margin-bottom: .75rem; }
+.tint-rates { display: flex; flex-wrap: wrap; gap: .9rem 1.7rem; margin: 1.15rem 0 0; }
+.tint-rates div { min-width: 8.25rem; }
+.tint-rates dt { font-weight: 700; }
+.tint-rates dd { margin: .15rem 0 0; color: var(--muted); font-size: .925rem; }
+.expand-form { padding: .9rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.expand-form > summary { cursor: pointer; display: flex; justify-content: space-between; gap: .65rem; list-style: none; text-align: left; }
+.expand-form > summary::-webkit-details-marker { display: none; }
+.expand-form > summary::after { content: "+"; font-size: 1.35rem; line-height: 1; }
+.expand-form[open] > summary::after { content: "−"; }
+.tint-form, .quote-form { margin-top: 1.2rem; }
+.tint-fields, .quote-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+.tint-fields label, .quote-fields > label:not(.check-row) { display: grid; align-content: start; gap: .4rem; font-size: .9rem; font-weight: 700; }
+.tint-fields input, .tint-fields select, .tint-fields textarea,
+.quote-fields input:not([type="checkbox"]), .quote-fields select, .quote-fields textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.8rem;
+  padding: .55rem .65rem;
+  border: 1px solid #73747d;
+  border-radius: 4px;
+  background: var(--background);
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.tint-fields textarea, .quote-fields textarea { resize: vertical; }
+.tint-fields select, .quote-fields select {
+  appearance: none;
+  padding-right: 1.8rem;
+  background-image: linear-gradient(45deg, transparent 51%, #d8d8df 51%), linear-gradient(135deg, #d8d8df 50%, transparent 50%);
+  background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+.tint-full, .quote-full { grid-column: 1 / -1; }
+.form-note { color: var(--muted); font-size: .875rem; }
+.tint-form > .form-note { margin: .8rem 0; }
+.tint-fields .form-note { align-self: end; }
+.tint-form > button { margin-top: .75rem; }
+.review-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+  margin-top: .95rem;
+  color: var(--muted);
+  font-size: .875rem;
+}
+.review-consent input { flex: 0 0 1rem; width: 1rem; height: 1rem; margin: .21rem 0 0; accent-color: var(--red); }
+
+.detail-estimator { margin-bottom: 1.4rem; scroll-margin-top: calc(var(--header-height) + 1rem); }
+.quote-layout { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: start; gap: 1rem; }
+.quote-group { min-inline-size: 0; padding: .85rem; margin: 1rem 0 0; border: 1px solid var(--line); border-radius: 4px; }
+.quote-group legend { padding-inline: .25rem; font-weight: 700; }
+.quote-group > .form-note, .quote-group > .btn, .form-followup, .form-followup + .btn { margin-top: .75rem; }
+.quote-contact { grid-column: 1 / -1; margin-top: 0; }
+.quote-contact .quote-fields { max-width: 48rem; }
+.quote-checks { display: grid; margin-top: .75rem; }
+.check-row { display: flex; align-items: flex-start; gap: .6rem; min-height: 2.65rem; padding: .53rem 0; font-size: .925rem; cursor: pointer; }
+.check-row input { flex: 0 0 1.05rem; width: 1.05rem; height: 1.05rem; margin: .22rem 0 0; accent-color: var(--red); }
+.check-row span { margin-left: auto; color: var(--accent); text-align: end; }
+.estimate-card { border: 1px solid var(--line); border-radius: 4px; background: var(--background); padding: clamp(.8rem, 2.1vw, 1.2rem); }
+.quote-layout > .estimate-card { position: sticky; top: calc(var(--header-height) + 1rem); }
+.estimate-card h3 { font-size: 1.15rem; }
+.estimate-card h3 + p, .estimate-result, .estimate-card > .btn { margin-top: .65rem; }
+.estimate-lines { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem .65rem; margin: .85rem 0; font-size: .9rem; }
+.estimate-lines dd { margin: 0; text-align: end; color: var(--muted); }
+.estimate-totals { padding-top: .6rem; border-top: 1px solid var(--line); }
+.estimate-totals p { display: flex; justify-content: space-between; align-items: baseline; gap: .55rem; }
+.estimate-totals p:first-child strong { font-size: 1.35rem; }
+.estimate-totals p + p { color: var(--muted); font-size: .9rem; }
+.estimate-totals strong { color: var(--accent); white-space: nowrap; }
+.front-glass { margin-top: .15rem; }
+.front-glass > .form-note { margin-top: 0; }
+.tint-estimate { margin-top: .9rem; }
+.shade-guide { margin-top: 1.55rem; }
+.shade-guide figcaption { margin-bottom: .6rem; font-size: 1.1rem; font-weight: 700; }
+.shade-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; margin: 0 0 .5rem; padding: 0; list-style: none; }
+.shade-grid li { overflow: hidden; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); }
+.shade-grid strong { display: block; padding: .2rem .6rem; font-size: .9rem; }
+.shade-sample {
+  display: block;
+  aspect-ratio: 16 / 9;
+  background-image: linear-gradient(rgb(0 0 0 / var(--shade-opacity)), rgb(0 0 0 / var(--shade-opacity))), url("images/car1.webp");
+  background-position: center 37%;
+  background-size: cover;
+}
+.coverage-options { margin: 1rem 0 0; }
+.coverage-options div { padding-block: .65rem; border-top: 1px solid var(--line); }
+.coverage-options dt { font-weight: 700; }
+.coverage-options dd { margin: .12rem 0 0; color: var(--muted); }
+
+.results-heading { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-bottom: .9rem; }
+.results-controls { display: flex; gap: .5rem; }
+.results-controls button {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid #64656c;
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.results-controls button:enabled:hover { border-color: #d8d8df; }
+.results-controls button:disabled { opacity: .48; cursor: default; }
+.results-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 1.6rem) / 3);
+  gap: .8rem;
+  overflow-x: auto;
+  padding: 0 0 .7rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: #757680 var(--panel);
+}
+.results-track figure { min-width: 0; scroll-snap-align: start; }
+.results-track img, .interior-grid img { width: 100%; height: auto; object-fit: cover; border-radius: var(--radius); background: var(--panel); }
+.results-track img { aspect-ratio: 4 / 3; object-position: center 59%; }
+.interior-work { margin-top: 2rem; }
+.interior-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.interior-grid img { aspect-ratio: 16 / 9; object-position: 50% 60%; }
+.interior-grid figcaption { margin-top: .4rem; color: var(--muted); font-size: .875rem; }
+.gallery-video-link { font-size: .925rem; }
+
+.contact-grid { display: grid; grid-template-columns: 1.1fr 1.1fr .8fr; border-block: 1px solid var(--line); }
+.contact-grid > div { padding: 1.35rem clamp(.95rem, 2vw, 1.6rem); }
+.contact-grid > div:first-child { padding-left: 0; }
+.contact-grid > div + div { border-left: 1px solid var(--line); }
+.contact-grid h3 { margin-bottom: .7rem; }
+.contact-grid p { color: var(--muted); }
+.contact-grid p + p { margin-top: .5rem; }
+.contact-grid .actions { margin-top: .85rem; }
+.contact-phone { color: var(--text); font-size: 1.34rem; font-weight: 700; white-space: nowrap; }
+
+.site-footer { border-top: 1px solid var(--line); padding-block: 1.55rem; }
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem 1.25rem;
+  color: var(--muted);
+  font-size: .875rem;
+}
+.footer-inner strong { color: var(--text); }
+
+@media (max-width: 64rem) {
+  .desktop-nav { display: none; }
+  .header-inner { grid-template-columns: 1fr auto auto; }
+  .mobile-nav { display: block; }
+  .mobile-nav summary {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    min-height: 2.75rem;
+    padding: .45rem .62rem;
+    border: 1px solid #64656c;
+    border-radius: 4px;
+    font-size: .875rem;
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+  }
+  .mobile-nav summary::-webkit-details-marker { display: none; }
+  .mobile-nav summary::after {
+    display: block;
+    width: .4rem;
+    height: .4rem;
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    content: "";
+  }
+  .mobile-nav[open] summary::after { transform: translateY(2px) rotate(225deg); }
+  .mobile-menu {
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    display: grid;
+    max-height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
+    border: 1px solid var(--line);
+    border-radius: 0 0 var(--radius) var(--radius);
+    background: var(--panel);
+  }
+  .mobile-menu a { padding: .7rem 1rem; border-bottom: 1px solid var(--line); }
+  .mobile-menu a:last-child { border: 0; }
+  .mobile-menu a:hover { background: #292a2f; }
+  .mobile-menu a:focus-visible { outline-offset: -3px; }
+  .package-guide { grid-template-columns: 1fr; }
+  .guide-options { border-top: 1px solid var(--line); }
+  .guide-options a:first-child { border-left: 0; }
+  .hero-photo { left: 15%; }
+  .hero::after {
+    background:
+      linear-gradient(90deg, #0c0d0f 10%, #0c0d0feb 24%, #0c0d0f88 48%, #0c0d0f16 93%),
+      linear-gradient(0deg, #0c0d0f91 0%, transparent 42%);
+  }
+}
+@media (max-width: 44rem) {
+  :root { --header-height: 4rem; }
+  .header-inner { gap: .55rem; }
+  .logo { width: 6.15rem; height: 2.65rem; }
+  .header-book { padding-inline: .7rem; font-size: .875rem; }
+  .hero { --photo-height: clamp(16rem, 79vw, 32rem); min-height: 0; align-items: end; }
+  .hero-photo, .hero::after { inset: 0 0 auto; height: var(--photo-height); }
+  .hero-photo img { object-position: 50% 58%; }
+  .hero::after {
+    background: linear-gradient(0deg, #0c0d0f 0%, #0c0d0fdd 20%, #0c0d0f42 56%, #0c0d0f08 100%);
+  }
+  .hero-copy { padding-top: clamp(11.3rem, 52vw, 20rem); padding-bottom: 2.2rem; }
+  .hero h1 { margin-bottom: .8rem; }
+  .hero-title-main { font-size: clamp(2.75rem, 10.4vw, 4.6rem); }
+  .hero-location { margin-top: .52rem; text-wrap: wrap; }
+  .hero-facts { margin-top: 1.05rem; }
+  .feature, .action-layout, .contact-grid, .quote-layout { grid-template-columns: 1fr; }
+  .quote-layout > .estimate-card { position: static; }
+  .coating-photo { grid-row: 2; }
+  .section-head { display: grid; align-items: start; }
+  .section-head p { max-width: 44ch; }
+  .package-grid { grid-template-columns: 1fr; }
+  .package-image { aspect-ratio: 16 / 9; }
+  .guide-options { grid-template-columns: 1fr; }
+  .guide-options a { border-left: 0; border-bottom: 1px solid var(--line); padding-block: .65rem; }
+  .guide-options a:last-child { border-bottom: 0; }
+  .results-track { grid-auto-columns: 79%; }
+  .results-track img { aspect-ratio: 5 / 4; }
+  .interior-grid img { aspect-ratio: 1 / 1; }
+  .contact-grid > div, .contact-grid > div:first-child { padding-inline: 0; }
+  .contact-grid > div + div { border-left: 0; border-top: 1px solid var(--line); }
+  .interior-work .results-heading { flex-wrap: wrap; }
+}
+@media (max-width: 27rem) {
+  .tint-fields, .quote-fields { grid-template-columns: 1fr; }
+  .service-result { grid-template-columns: minmax(6rem, .65fr) minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#home" class="logo" aria-label="N8 Detailz home">
+        <img src="images/n8-logo.jpg" alt="N8 Detailz logo" width="598" height="616">
+      </a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#services">Our Services</a>
+        <a href="#coatings">Paint &amp; Coatings</a>
+        <a href="#tint">Window Tint</a>
+        <a href="#ppf">PPF</a>
+        <a href="#gallery">Our Work</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <nav class="mobile-menu" aria-label="Mobile navigation">
+        <a href="#about">About</a>
+        <a href="#services">Our Services</a>
+        <a href="#coatings">Paint &amp; Coatings</a>
+        <a href="#tint">Window Tint</a>
+        <a href="#ppf">PPF</a>
+        <a href="#gallery">Our Work</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+        </nav>
+      </details>
+      <a class="btn header-book" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services?buttonTextColor=ffffff&amp;color=212121&amp;locale=en&amp;referrer=so" target="_blank" rel="noopener">Book Now</a>
     </div>
-    <img class="mobile-setup-photo" src="mobile-detailing-van.webp" alt="N8 Detailz van with both rear doors open, showing its hose reels, equipment rack, and detailing supplies" width="1280" height="720" loading="lazy">
-  </div>
-</section><section id="services"><div class="wrap"><div class="section-head"><div><h2>Our Services</h2></div><p class="intro">Choose a package, then select your vehicle size in Square. Final pricing may vary by vehicle condition.</p></div><aside class="package-guide" aria-labelledby="package-guide-title"><h3 id="package-guide-title">Which Detail Should I Book?</h3><div><a href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/4RI4EL562QD26SFIQ4FMS73X" target="_blank" rel="noopener"><strong>Exterior Wash</strong><span>Outside upkeep</span></a><a href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/7UXBQWMNPJPBYH6SEAGYPWIZ" target="_blank" rel="noopener"><strong>Express Detail</strong><span>A light inside-and-out refresh</span></a><a href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/PRT2TQX777G7J3RQHBNDJCLL" target="_blank" rel="noopener"><strong>Premium Detail</strong><span>A deeper clean with paint protection</span></a></div></aside><div class="grid"><article class="service"><img src="images/car3.webp" alt="Silver Infiniti coupe" loading="lazy"><div class="service-content"><small>Starting at $60</small><h3>Exterior Wash</h3><p class="package-fit">For routine exterior upkeep.</p><ul class="package-includes"><li>Hand wash, wheels and tires</li><li>Exterior glass and protective finish</li></ul><a class="btn" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/4RI4EL562QD26SFIQ4FMS73X" target="_blank" rel="noopener">Book Exterior Wash</a></div></article><article class="service"><img src="images/car6.webp" alt="White Mercedes-Benz" loading="lazy"><div class="service-content"><small>Starting at $100</small><h3>Express Detail</h3><p class="package-fit">For a lightly soiled daily driver.</p><ul class="package-includes"><li>Exterior wash</li><li>Interior vacuum and light wipe-down</li></ul><a class="btn" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/7UXBQWMNPJPBYH6SEAGYPWIZ" target="_blank" rel="noopener">Book Express Detail</a></div></article><article class="service"><img src="images/car10.webp" alt="Black Mercedes-Benz" loading="lazy"><div class="service-content"><small>Starting at $250</small><h3>Premium Detail</h3><p class="package-fit">For a deeper inside-and-out reset.</p><ul class="package-includes"><li>Detailed interior cleaning</li><li>Paint decontamination and sealant</li></ul><a class="btn" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/PRT2TQX777G7J3RQHBNDJCLL" target="_blank" rel="noopener">Book Premium Detail</a></div></article></div><div class="grid clay-services"><article class="service"><div class="service-content"><small>Starting at $160</small><h3>Clay &amp; Seal</h3><p class="package-fit">For rough paint that needs longer protection.</p><ul class="package-includes"><li>Iron removal and clay treatment</li><li>Ceramic sealant with up to 8 months of protection</li></ul><a class="btn" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/WG2SEUZU3QXTJLILWJAS6DR2" target="_blank" rel="noopener">Book Clay &amp; Seal</a></div></article><article class="service"><div class="service-content"><small>Starting at $200</small><h3>Clay &amp; Wax</h3><p class="package-fit">For exterior gloss and a smoother finish.</p><ul class="package-includes"><li>Iron removal and clay treatment</li><li>Machine-applied wax</li></ul><a class="btn" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/UDRLXL7JZKZSFYN6NNSALISV" target="_blank" rel="noopener">Book Clay &amp; Wax</a></div></article></div><aside class="service-result" id="featured-result" aria-labelledby="featured-result-title">
-  <figure><video controls playsinline preload="none" poster="bmw-interior-poster.webp" aria-label="BMW interior detail before-and-after video"><source src="bmw-interior-before-after.mp4" type="video/mp4"> <a href="bmw-interior-before-after.mp4">Watch the BMW before-and-after video</a></video></figure>
-  <div><h3 id="featured-result-title">BMW Interior Detail</h3><p>See the driver’s area before and after the detail in this 25-second video.</p><a class="btn outline" href="#gallery">See Our Work</a></div>
-</aside></div></section><section class="dark" id="coatings"><div class="wrap feature"><img src="images/car2.webp" alt="Black Ford Bronco after paint correction and ceramic coating" loading="lazy"><div><h2>Paint Correction &amp; Ceramic Coating</h2><p>Restore clarity and gloss with professional paint enhancement, then protect your finish with a professionally installed ceramic coating. We offer paint correction and multi-surface coating options tailored to your vehicle.</p><div class="tag"><span>Certified Installer</span><span>5-Year Paint Coating Option</span></div><div class="actions"><a class="btn" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/QYCVFPA7X3GBXVGHWPKIO7XZ" target="_blank" rel="noopener">Book Paint Correction + 5-Year Coating</a></div></div></div></section><section id="tint">
-  <div class="wrap tint-layout">
-    <div>
-      <h2>Window Tint</h2>
-      <p class="intro">Mobile tinting adds a <strong>$175 mobile service fee</strong>. There’s <strong>no additional fee for drop-off</strong>. Choose carbon or ceramic film and tell us which windows you want tinted.</p>
-    </div>
-    <details class="expand-form"><summary class="btn">Request a Tint Quote</summary><form class="tint-form" name="tint-quote" method="POST" action="/tint-thanks.html" data-netlify="true" netlify-honeypot="company-website">
-      <input type="hidden" name="form-name" value="tint-quote">
-      <p hidden><label>Leave this field blank <input name="company-website" tabindex="-1" autocomplete="off"></label></p>
-      <p class="form-note">Fields marked optional can be left blank.</p>
-      <div class="tint-fields">
-        <label>Name<input name="customer-name" autocomplete="name" maxlength="100" required></label>
-        <label>Email<input type="email" name="email" autocomplete="email" maxlength="150" required></label>
-        <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel" maxlength="35"></label>
-        <label>Vehicle Year<input name="vehicle-year" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="2024" required></label>
-        <p class="form-note tint-full" id="vehicle-suggestion-help">Start typing to see suggestions. You can also enter your vehicle details manually.</p>
-        <label>Vehicle Make<input name="vehicle-make" list="vehicle-makes" autocomplete="off" maxlength="60" placeholder="Nissan" aria-describedby="vehicle-suggestion-help" required></label>
-        <label>Vehicle Model<input name="vehicle-model" list="vehicle-models" autocomplete="off" maxlength="60" placeholder="Sentra" required></label>
-        <label>Trim (optional)<input name="vehicle-trim" list="vehicle-trims" autocomplete="off" maxlength="60" placeholder="SV"></label>
-        <datalist id="vehicle-makes"></datalist>
-        <datalist id="vehicle-models"></datalist>
-        <datalist id="vehicle-trims"></datalist>
-        <label>Tint Type<select name="tint-type" required>
-          <option value="">Select tint type</option><option>Carbon</option><option>Ceramic</option><option>Help me choose</option>
-        </select></label>
-        <label>Service Preference<select name="service-preference" required>
-          <option value="">Select service preference</option><option value="Mobile">Mobile (+$175)</option><option value="Drop-off">Drop-off (no additional fee)</option><option>Either</option>
-        </select></label>
-        <label class="tint-full">Which windows would you like tinted?
-          <select name="windows" required>
-            <option value="">Select windows</option>
-            <option>Front side windows</option><option>Rear side windows</option><option>Rear windshield</option>
-            <option>All side windows</option><option>All side windows and rear windshield</option>
-            <option>Windshield or sun strip</option><option>Other combination (describe below)</option>
-          </select>
-        </label>
-        <label class="tint-full">Anything else? (optional)
-          <textarea name="notes" rows="3" maxlength="1200" placeholder="Preferred shade, other windows, existing tint, or your city for mobile service"></textarea>
-        </label>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <figure class="hero-photo">
+        <img src="images/car1.webp" alt="Red sports car detailed by N8 Detailz" width="1050" height="1400" fetchpriority="high">
+      </figure>
+      <div class="wrap hero-copy">
+        <h1 id="hero-title">
+          <span class="hero-title-main">Mobile Auto<br>Detailing</span>
+          <span class="hero-location">in Los Angeles &amp; Orange County</span>
+        </h1>
+        <p>N8 Detailz brings interior and exterior detailing, paint correction, and ceramic coatings to your home or workplace.</p>
+        <div class="actions">
+          <a class="btn" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services?buttonTextColor=ffffff&amp;color=212121&amp;locale=en&amp;referrer=so" target="_blank" rel="noopener">Book Online</a>
+          <a class="btn outline" href="#detail-estimate">Get an Estimate</a>
+        </div>
+        <ul class="hero-facts">
+          <li>Licensed &amp; Insured</li>
+          <li>Certified Ceramic Coating Installer</li>
+        </ul>
       </div>
-      <p class="form-note">We’ll follow up with a quote and appointment options.</p>
-      <button type="submit" class="btn">Request a Tint Quote</button>
-    </form></details>
-  </div>
-</section><section class="dark" id="gallery"><div class="wrap"><div class="section-head"><div><h2>Our Work</h2></div><p class="intro">Vehicles detailed, corrected, and coated by N8 Detailz.</p></div><section class="interior-work" aria-labelledby="interior-work-title">
-  <h3 id="interior-work-title">Interior Detailing</h3><p class="gallery-video-link"><a href="#featured-result">Watch the BMW before-and-after</a></p>
-  <div class="interior-grid">
-    <figure><img src="DB35.webp" alt="Detailed Mercedes-AMG dashboard, driver’s seat, and center console" width="960" height="1280" loading="lazy"><figcaption>Mercedes-AMG · Front Cabin</figcaption></figure>
-    <figure><img src="3DB6.webp" alt="Detailed Mercedes-AMG rear seats and carpet" width="960" height="1280" loading="lazy"><figcaption>Mercedes-AMG · Rear Cabin</figcaption></figure>
-    
-  </div>
-</section><div class="results-gallery">
-  <div class="results-heading"><h3>Exterior Results</h3><div class="results-controls" hidden><button type="button" data-gallery-step="-1" aria-label="Previous photos">←</button><button type="button" data-gallery-step="1" aria-label="Next photos">→</button></div></div>
-  <div class="results-track" tabindex="0" role="region" aria-label="Exterior detailing photos. Scroll to see more."><figure><img src="images/car2.webp" alt="N8 Detailz vehicle gallery photo 2" loading="lazy"></figure><figure><img src="images/car6.webp" alt="N8 Detailz vehicle gallery photo 6" loading="lazy"></figure><figure><img src="images/car10.webp" alt="N8 Detailz vehicle gallery photo 10" loading="lazy"></figure><figure><img src="images/car3.webp" alt="N8 Detailz vehicle gallery photo 3" loading="lazy"></figure><figure><img src="images/car1.webp" alt="N8 Detailz vehicle gallery photo 1" loading="lazy"></figure><figure><img src="images/car7.webp" alt="N8 Detailz vehicle gallery photo 7" loading="lazy"></figure><figure><img src="images/car4.webp" alt="N8 Detailz vehicle gallery photo 4" loading="lazy"></figure><figure><img src="images/car5.webp" alt="N8 Detailz vehicle gallery photo 5" loading="lazy"></figure><figure><img src="images/car8.webp" alt="N8 Detailz vehicle gallery photo 8" loading="lazy"></figure><figure><img src="images/car9.webp" alt="N8 Detailz vehicle gallery photo 9" loading="lazy"></figure><figure><img src="images/car11.webp" alt="N8 Detailz vehicle gallery photo 11" loading="lazy"></figure><figure><img src="images/car12.webp" alt="N8 Detailz vehicle gallery photo 12" loading="lazy"></figure></div>
-</div></div></section><section id="reviews" aria-labelledby="reviews-title">
-  <div class="wrap tint-layout">
-    <div>
-      <h2 id="reviews-title">Customer Reviews</h2>
-      <p class="intro">Had your vehicle serviced by N8 Detailz? Tell us what you booked and how it turned out.</p>
-    </div>
-    <details class="expand-form"><summary class="btn">Leave a Review</summary><form class="tint-form" name="customer-review" method="POST" action="/review-thanks.html" data-netlify="true" netlify-honeypot="company-website">
+    </section>
+
+    <section class="section band" id="about" aria-labelledby="about-title">
+      <div class="wrap feature">
+        <div class="section-copy">
+          <h2 id="about-title">About N8 Detailz</h2>
+          <p>I’m Nathan, the owner of N8 Detailz. I started detailing out of my mom’s cars. Since then, I’ve personally detailed hundreds of vehicles across LA and built out my own van to bring professional detailing to homes and workplaces across Los Angeles and Orange County.</p>
+          <p>I carry my own spot-free water and run my detailing equipment on a power bank to keep noise down. You don’t need to provide anything.</p>
+          <div class="actions"><a class="btn outline" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services?buttonTextColor=ffffff&amp;color=212121&amp;locale=en&amp;referrer=so" target="_blank" rel="noopener">Book Your Detail</a></div>
+        </div>
+        <figure>
+          <img src="mobile-detailing-van.webp" alt="N8 Detailz van with both rear doors open, showing its hose reels, equipment rack, and detailing supplies" width="1280" height="720" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="services-title">Our Services</h2>
+          <p class="intro">Choose a package, then select your vehicle size in Square. Final pricing may vary by vehicle condition.</p>
+        </div>
+
+        <details class="expand-form detail-estimator" id="detail-estimate">
+          <summary class="btn">Get a Detailing Estimate</summary>
+          <form class="quote-form" name="detail-quote" method="POST" action="/quote-thanks.html" data-netlify="true" netlify-honeypot="company-website">
+            <input type="hidden" name="form-name" value="detail-quote">
+            <p hidden><label>Leave this field blank <input name="company-website" tabindex="-1" autocomplete="off"></label></p>
+            <input type="hidden" name="estimate-summary">
+            <input type="hidden" name="estimated-total">
+            <input type="hidden" name="estimated-deposit">
+            <div class="quote-layout">
+              <div class="quote-questions">
+                <div class="quote-fields">
+                  <label>What would you like detailed?
+                    <select name="service-scope" required>
+                      <option value="">Select coverage</option>
+                      <option value="both">Interior &amp; exterior</option>
+                      <option value="interior">Interior only</option>
+                      <option value="exterior">Exterior only</option>
+                    </select>
+                  </label>
+                  <label>Vehicle Size
+                    <select name="vehicle-size" required>
+                      <option value="">Select your vehicle size</option>
+                      <option value="small">Sedan / Small SUV</option>
+                      <option value="large">Large Truck / SUV</option>
+                    </select>
+                  </label>
+                </div>
+                <fieldset class="quote-group" data-interior-fields>
+                  <legend>Interior</legend>
+                  <div class="quote-fields">
+                    <label>How dirty is the interior?
+                      <select name="interior-condition">
+                        <option value="">Select condition</option>
+                        <option value="light">Light dust and crumbs</option>
+                        <option value="moderate">Visible dirt or a few stains</option>
+                        <option value="heavy">Heavy stains, pet hair, or odor</option>
+                        <option value="unsure">I’m not sure</option>
+                      </select>
+                    </label>
+                    <label>Seat Material
+                      <select name="seat-material">
+                        <option value="">Select seat material</option>
+                        <option value="cloth">Cloth / Fabric</option>
+                        <option value="leather">Leather / Vinyl</option>
+                        <option value="suede">Suede / Alcantara</option>
+                        <option value="unsure">Mixed / Not sure</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div class="quote-checks">
+                    <label class="check-row" data-shampoo><input type="checkbox" name="seat-carpet-extraction" value="Yes"> Cloth seat shampoo &amp; carpet extraction <span>$60*</span></label>
+                    <label class="check-row" data-upholstery><input type="checkbox" name="upholstery-review" value="Yes"> Extra seat or carpet cleaning <span>Custom quote</span></label>
+                    <label class="check-row" data-leather><input type="checkbox" name="leather-conditioning" value="Yes"> Leather conditioning <span>$25</span></label>
+                    <label class="check-row"><input type="checkbox" name="pet-hair-removal" value="Yes"> Pet hair removal <span>$25*</span></label>
+                    <label class="check-row"><input type="checkbox" name="odor-removal" value="Yes"> Odor removal <span>$60*</span></label>
+                    <label class="check-row"><input type="checkbox" name="steam-cleaning" value="Yes"> Steam cleaning <span>$40*</span></label>
+                  </div>
+                  <p class="form-note">*For heavy interiors or overlapping package services, we confirm the add-on price in your quote.</p>
+                </fieldset>
+                <fieldset class="quote-group" data-exterior-fields>
+                  <legend>Exterior</legend>
+                  <label class="check-row"><input type="checkbox" name="engine-bay-cleaning" value="Yes"> Engine bay cleaning <span>$40</span></label>
+                </fieldset>
+              </div>
+              <div class="estimate-card">
+                <h3>Your Detail Estimate</h3>
+                <div class="estimate-result" data-detail-result aria-live="polite">
+                  <p class="form-note" data-detail-message>Choose your service and vehicle size to see an estimate.</p>
+                  <dl class="estimate-lines" data-detail-lines hidden></dl>
+                  <div class="estimate-totals" data-detail-totals hidden>
+                    <p><span data-detail-total-label>Estimated total</span><strong data-detail-total></strong></p>
+                    <p><span data-detail-deposit-label>Estimated deposit (20%)</span><strong data-detail-deposit></strong></p>
+                  </div>
+                </div>
+                <a class="btn outline" data-detail-book target="_blank" rel="noopener" hidden>Book This Package in Square</a>
+                <p class="form-note form-followup" data-detail-book-note hidden>Select the same vehicle size in Square to see availability and any deposit due at checkout.</p>
+              </div>
+              <fieldset class="quote-group quote-contact">
+                <legend>Request Your Quote</legend>
+                <div class="quote-fields">
+                  <label>Name<input name="customer-name" autocomplete="name" maxlength="100" required></label>
+                  <label>Email<input type="email" name="email" autocomplete="email" maxlength="150" required></label>
+                  <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel" maxlength="35"></label>
+                  <label>Year, Make &amp; Model<input name="vehicle" maxlength="150" placeholder="2024 Nissan Sentra" required></label>
+                  <label class="quote-full">Anything else? (optional)<textarea name="notes" rows="3" maxlength="1200" placeholder="Tell us about problem spots or special requests"></textarea></label>
+                </div>
+                <p class="form-note form-followup">Nathan will confirm the scope, final price, and availability before sending a Square deposit link for custom work.</p>
+                <button type="submit" class="btn">Send Detailing Quote Request</button>
+              </fieldset>
+            </div>
+          </form>
+        </details>
+
+        <aside class="package-guide" aria-labelledby="package-guide-title">
+          <h3 id="package-guide-title">Which Detail Should I Book?</h3>
+          <div class="guide-options">
+            <a href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/4RI4EL562QD26SFIQ4FMS73X" target="_blank" rel="noopener"><strong>Exterior Wash</strong><span>Outside upkeep</span></a>
+            <a href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/7UXBQWMNPJPBYH6SEAGYPWIZ" target="_blank" rel="noopener"><strong>Express Detail</strong><span>A light inside-and-out refresh</span></a>
+            <a href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/PRT2TQX777G7J3RQHBNDJCLL" target="_blank" rel="noopener"><strong>Premium Detail</strong><span>A deeper clean with paint protection</span></a>
+          </div>
+        </aside>
+
+        <div class="package-grid">
+          <article class="package">
+            <img class="package-image" src="images/car3.webp" alt="Silver Infiniti coupe" width="1050" height="1400" loading="lazy">
+            <div class="package-content">
+              <h3>Exterior Wash</h3>
+              <p class="package-rate">Starting at <strong>$60</strong></p>
+              <p class="package-fit">For routine exterior upkeep.</p>
+              <ul class="package-includes">
+                <li>Hand wash, wheels and tires</li>
+                <li>Exterior glass and protective finish</li>
+              </ul>
+              <a class="btn" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/4RI4EL562QD26SFIQ4FMS73X" target="_blank" rel="noopener">Book Exterior Wash</a>
+            </div>
+          </article>
+          <article class="package">
+            <img class="package-image" src="images/car6.webp" alt="White Mercedes-Benz" width="1050" height="1400" loading="lazy">
+            <div class="package-content">
+              <h3>Express Detail</h3>
+              <p class="package-rate">Starting at <strong>$100</strong></p>
+              <p class="package-fit">For a lightly soiled daily driver.</p>
+              <ul class="package-includes">
+                <li>Exterior wash</li>
+                <li>Interior vacuum and light wipe-down</li>
+              </ul>
+              <a class="btn" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/7UXBQWMNPJPBYH6SEAGYPWIZ" target="_blank" rel="noopener">Book Express Detail</a>
+            </div>
+          </article>
+          <article class="package">
+            <img class="package-image" src="images/car10.webp" alt="Black Mercedes-Benz" width="1050" height="1400" loading="lazy">
+            <div class="package-content">
+              <h3>Premium Detail</h3>
+              <p class="package-rate">Starting at <strong>$250</strong></p>
+              <p class="package-fit">For a deeper inside-and-out reset.</p>
+              <ul class="package-includes">
+                <li>Detailed interior cleaning</li>
+                <li>Paint decontamination and sealant</li>
+              </ul>
+              <a class="btn" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/PRT2TQX777G7J3RQHBNDJCLL" target="_blank" rel="noopener">Book Premium Detail</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="package-grid clay-grid">
+          <article class="package">
+            <div class="package-content">
+              <h3>Clay &amp; Seal</h3>
+              <p class="package-rate">Starting at <strong>$160</strong></p>
+              <p class="package-fit">For rough paint that needs longer protection.</p>
+              <ul class="package-includes">
+                <li>Iron removal and clay treatment</li>
+                <li>Ceramic sealant with up to 8 months of protection</li>
+              </ul>
+              <a class="btn" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/WG2SEUZU3QXTJLILWJAS6DR2" target="_blank" rel="noopener">Book Clay &amp; Seal</a>
+            </div>
+          </article>
+          <article class="package">
+            <div class="package-content">
+              <h3>Clay &amp; Wax</h3>
+              <p class="package-rate">Starting at <strong>$200</strong></p>
+              <p class="package-fit">For exterior gloss and a smoother finish.</p>
+              <ul class="package-includes">
+                <li>Iron removal and clay treatment</li>
+                <li>Machine-applied wax</li>
+              </ul>
+              <a class="btn" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/UDRLXL7JZKZSFYN6NNSALISV" target="_blank" rel="noopener">Book Clay &amp; Wax</a>
+            </div>
+          </article>
+        </div>
+
+        <aside class="service-result" id="featured-result" aria-labelledby="featured-result-title">
+          <figure>
+            <video controls playsinline preload="none" poster="bmw-interior-poster.webp" aria-label="BMW interior detail before-and-after video">
+              <source src="bmw-interior-before-after.mp4" type="video/mp4">
+              <a href="bmw-interior-before-after.mp4">Watch the BMW before-and-after video</a>
+            </video>
+          </figure>
+          <div>
+            <h3 id="featured-result-title">BMW Interior Detail</h3>
+            <p>See the driver’s area before and after the detail in this 25-second video.</p>
+            <a class="text-link" href="#gallery">See Our Work</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section band" id="coatings" aria-labelledby="coatings-title">
+      <div class="wrap feature">
+        <figure class="coating-photo">
+          <img src="images/car2.webp" alt="Black Ford Bronco after paint correction and ceramic coating" width="1050" height="1400" loading="lazy">
+        </figure>
+        <div class="section-copy">
+          <h2 id="coatings-title">Paint Correction &amp; Ceramic Coating</h2>
+          <p>Restore clarity and gloss with professional paint enhancement, then protect your finish with a professionally installed ceramic coating. We offer paint correction and multi-surface coating options tailored to your vehicle.</p>
+          <ul class="coating-options">
+            <li>Certified Installer</li>
+            <li>5-Year Paint Coating Option</li>
+          </ul>
+          <div class="actions"><a class="btn" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/QYCVFPA7X3GBXVGHWPKIO7XZ" target="_blank" rel="noopener">Book Paint Correction + 5-Year Coating</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tint" aria-labelledby="tint-title">
+      <div class="wrap action-layout">
+        <div>
+          <h2 id="tint-title">Window Tint</h2>
+          <p class="intro">We install ceramic window tint. Tell us which windows you want covered and which shade you prefer for the rear glass.</p>
+          <dl class="tint-rates">
+            <div><dt>Eligible Front Two Windows</dt><dd>Starting at $150</dd></div>
+            <div><dt>Mobile Tinting</dt><dd>Additional $175</dd></div>
+            <div><dt>Drop-Off Tinting</dt><dd>No additional fee</dd></div>
+          </dl>
+          <figure class="shade-guide" aria-labelledby="shade-title" aria-describedby="shade-note">
+            <figcaption id="shade-title">Compare Tint Shades</figcaption>
+            <ul class="shade-grid">
+              <li><span class="shade-sample" style="--shade-opacity: .75"></span><strong>5%</strong></li>
+              <li><span class="shade-sample" style="--shade-opacity: .58"></span><strong>15%</strong></li>
+              <li><span class="shade-sample" style="--shade-opacity: .52"></span><strong>20%</strong></li>
+              <li><span class="shade-sample" style="--shade-opacity: .42"></span><strong>30%</strong></li>
+              <li><span class="shade-sample" style="--shade-opacity: .37"></span><strong>35%</strong></li>
+              <li><span class="shade-sample" style="--shade-opacity: .26"></span><strong>50%</strong></li>
+            </ul>
+            <p class="form-note" id="shade-note">Illustrated light transmission. Lower percentages let less light through. Factory glass and lighting affect the final look. We confirm shade availability with your quote.</p>
+          </figure>
+        </div>
+        <details class="expand-form">
+          <summary class="btn">Request a Tint Quote</summary>
+          <form class="quote-form" name="tint-quote" method="POST" action="/tint-thanks.html" data-netlify="true" netlify-honeypot="company-website">
+            <input type="hidden" name="form-name" value="tint-quote">
+            <p hidden><label>Leave this field blank <input name="company-website" tabindex="-1" autocomplete="off"></label></p>
+            <input type="hidden" name="tint-type" value="Ceramic">
+            <input type="hidden" name="estimate-summary">
+            <div class="quote-fields">
+              <label>Vehicle Year<input name="vehicle-year" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="2024" required></label>
+              <p class="form-note quote-full" id="vehicle-suggestion-help">Start typing for suggestions, or enter your vehicle details manually.</p>
+              <label>Vehicle Make<input name="vehicle-make" list="vehicle-makes" autocomplete="off" maxlength="60" placeholder="Nissan" aria-describedby="vehicle-suggestion-help" required></label>
+              <label>Vehicle Model<input name="vehicle-model" list="vehicle-models" autocomplete="off" maxlength="60" placeholder="Sentra" required></label>
+              <label>Trim (optional)<input name="vehicle-trim" list="vehicle-trims" autocomplete="off" maxlength="60" placeholder="SV"></label>
+              <datalist id="vehicle-makes"></datalist>
+              <datalist id="vehicle-models"></datalist>
+              <datalist id="vehicle-trims"></datalist>
+              <label class="quote-full">Service Preference
+                <select name="service-preference" required>
+                  <option value="">Select service preference</option>
+                  <option value="Drop-off">Drop-Off (no additional fee)</option>
+                  <option value="Mobile">Mobile (+$175)</option>
+                  <option value="Either">Either</option>
+                </select>
+              </label>
+              <label class="quote-full">Which windows would you like covered?
+                <select name="windows" required>
+                  <option value="">Select coverage</option>
+                  <option value="Front side windows">Front two side windows (if eligible)</option>
+                  <option value="Rear side windows">Rear side windows only</option>
+                  <option value="Rear windshield">Rear windshield only</option>
+                  <option value="Rear doors and rear windshield">Rear side windows &amp; rear windshield</option>
+                  <option value="All side windows and rear windshield">All side windows &amp; rear windshield</option>
+                  <option value="Windshield only">Front windshield only (eligibility review)</option>
+                  <option value="Other combination">Other combination</option>
+                </select>
+              </label>
+              <label class="quote-full" data-rear-shade>Shade for Rear Glass
+                <select name="rear-shade">
+                  <option value="">Help me choose</option>
+                  <option>5%</option><option>15%</option><option>20%</option>
+                  <option>30%</option><option>35%</option><option>50%</option>
+                </select>
+              </label>
+              <label class="check-row quote-full" data-extra-windshield><input type="checkbox" name="include-front-windshield" value="Yes"> Ask about adding the front windshield</label>
+              <label>Existing Tint to Remove?
+                <select name="existing-film" required>
+                  <option value="">Select an option</option>
+                  <option value="No">No</option>
+                  <option value="Yes">Yes</option>
+                  <option value="Not sure">Not sure</option>
+                </select>
+              </label>
+              <label data-tint-location>Mobile Service City or ZIP<input name="service-area" autocomplete="off" maxlength="100" placeholder="e.g. Long Beach"></label>
+              <fieldset class="quote-group quote-full front-glass" data-front-glass>
+                <legend>Front Glass Acknowledgment</legend>
+                <p class="form-note">California limits aftermarket film on the front side windows and windshield. N8 Detailz will review your glass and quote eligible options. <a class="text-link" href="https://www.chp.ca.gov/faq" target="_blank" rel="noopener">California Highway Patrol guidance</a></p>
+                <label class="check-row"><input type="checkbox" name="front-glass-acknowledgment" value="Acknowledged"> I understand the front glass restrictions and am responsible for keeping my vehicle compliant, including any citations for operating it.</label>
+              </fieldset>
+              <label class="quote-full">Anything else? (optional)
+                <textarea name="notes" rows="3" maxlength="1200" placeholder="List any other windows or details you want us to review"></textarea>
+              </label>
+            </div>
+            <div class="estimate-card tint-estimate" aria-live="polite">
+              <h3>Your Tint Estimate</h3>
+              <p class="form-note" data-tint-message>Choose your coverage and service preference. Full-vehicle and windshield pricing are quoted for your vehicle.</p>
+            </div>
+            <fieldset class="quote-group">
+              <legend>Request Your Quote</legend>
+              <div class="quote-fields">
+                <label>Name<input name="customer-name" autocomplete="name" maxlength="100" required></label>
+                <label>Email<input type="email" name="email" autocomplete="email" maxlength="150" required></label>
+                <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel" maxlength="35"></label>
+              </div>
+              <button type="submit" class="btn">Send Tint Quote Request</button>
+            </fieldset>
+          </form>
+        </details>
+      </div>
+    </section>
+
+    <section class="section band" id="ppf" aria-labelledby="ppf-title">
+      <div class="wrap action-layout">
+        <div>
+          <h2 id="ppf-title">Paint Protection Film</h2>
+          <p class="intro">PPF helps protect painted panels from chips and road debris. Tell us about your vehicle and the areas you want covered for a custom estimate.</p>
+          <dl class="coverage-options">
+            <div><dt>Full Front</dt><dd>Front bumper, full hood, front fenders, and mirror caps.</dd></div>
+            <div><dt>Full Body</dt><dd>Coverage for the vehicle’s exterior painted panels.</dd></div>
+            <div><dt>Trackhawk Package</dt><dd>Tell us which high-impact areas you want to protect on your Jeep Grand Cherokee Trackhawk.</dd></div>
+            <div><dt>Custom Coverage</dt><dd>Choose individual areas such as rocker panels or door edges.</dd></div>
+          </dl>
+        </div>
+        <details class="expand-form">
+          <summary class="btn">Request a PPF Quote</summary>
+          <form class="quote-form" name="ppf-quote" method="POST" action="/quote-thanks.html" data-netlify="true" netlify-honeypot="company-website">
+            <input type="hidden" name="form-name" value="ppf-quote">
+            <p hidden><label>Leave this field blank <input name="company-website" tabindex="-1" autocomplete="off"></label></p>
+            <div class="quote-fields">
+              <label>Name<input name="customer-name" autocomplete="name" maxlength="100" required></label>
+              <label>Email<input type="email" name="email" autocomplete="email" maxlength="150" required></label>
+              <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel" maxlength="35"></label>
+              <label>Vehicle Year<input name="vehicle-year" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="2021" required></label>
+              <p class="form-note quote-full" id="ppf-vehicle-help">Start typing for suggestions, or enter your vehicle details manually.</p>
+              <label>Vehicle Make<input name="vehicle-make" list="vehicle-makes" autocomplete="off" maxlength="60" placeholder="Jeep" aria-describedby="ppf-vehicle-help" required></label>
+              <label>Vehicle Model<input name="vehicle-model" list="ppf-models" autocomplete="off" maxlength="60" placeholder="Grand Cherokee" required></label>
+              <label>Trim (optional)<input name="vehicle-trim" list="ppf-trims" autocomplete="off" maxlength="60" placeholder="Trackhawk"></label>
+              <datalist id="ppf-models"></datalist>
+              <datalist id="ppf-trims"></datalist>
+              <label>PPF Coverage
+                <select name="coverage" required>
+                  <option value="">Select a package</option>
+                  <option>Full Front</option>
+                  <option>Full Body</option>
+                  <option>Trackhawk Package</option>
+                  <option>Custom Coverage</option>
+                  <option>Help me choose</option>
+                </select>
+              </label>
+              <label class="quote-full">Paint Condition
+                <select name="paint-condition" required>
+                  <option value="">Select an option</option>
+                  <option>Paint in good condition</option>
+                  <option>Visible chips or scratches</option>
+                  <option>Existing film or repainted panels</option>
+                  <option>Not sure</option>
+                </select>
+              </label>
+              <label class="quote-full">Anything else? (optional)
+                <textarea name="notes" rows="3" maxlength="1200" placeholder="Tell us which panels you want protected or if you have existing film to remove"></textarea>
+              </label>
+            </div>
+            <p class="form-note form-followup">We’ll follow up to confirm coverage and pricing for your vehicle.</p>
+            <button type="submit" class="btn">Send PPF Quote Request</button>
+          </form>
+        </details>
+      </div>
+    </section>
+
+    <section class="section band" id="gallery" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="gallery-title">Our Work</h2>
+          <p class="intro">Vehicles detailed, corrected, and coated by N8 Detailz.</p>
+        </div>
+        <section aria-labelledby="exterior-results-title">
+          <div class="results-heading">
+            <h3 id="exterior-results-title">Exterior Results</h3>
+            <div class="results-controls" hidden>
+              <button type="button" data-gallery-step="-1" aria-label="Previous photos">←</button>
+              <button type="button" data-gallery-step="1" aria-label="Next photos">→</button>
+            </div>
+          </div>
+          <div class="results-track" tabindex="0" role="region" aria-label="Exterior detailing photos. Scroll to see more.">
+            <figure><img src="images/car2.webp" alt="Black Ford Bronco after paint correction and ceramic coating" width="1050" height="1400" loading="lazy"></figure>
+            <figure><img src="images/car6.webp" alt="Detailed white Mercedes-Benz" width="1050" height="1400" loading="lazy"></figure>
+            <figure><img src="images/car10.webp" alt="Detailed black Mercedes-Benz" width="1050" height="1400" loading="lazy"></figure>
+            <figure><img src="images/car3.webp" alt="Detailed silver Infiniti coupe" width="1050" height="1400" loading="lazy"></figure>
+            <figure><img src="images/car1.webp" alt="Detailed red sports car" width="1050" height="1400" loading="lazy"></figure>
+            <figure><img src="images/car7.webp" alt="Detailed gray pickup truck" width="1050" height="1400" loading="lazy"></figure>
+            <figure><img src="images/car4.webp" alt="Detailed blue sports coupe" width="1050" height="1400" loading="lazy"></figure>
+            <figure><img src="images/car5.webp" alt="Detailed gray sports coupe" width="1050" height="1400" loading="lazy"></figure>
+            <figure><img src="images/car8.webp" alt="Detailed white car" width="1050" height="1400" loading="lazy"></figure>
+            <figure><img src="images/car9.webp" alt="Detailed dark SUV" width="1050" height="1400" loading="lazy"></figure>
+            <figure><img src="images/car11.webp" alt="Detailed black pickup truck in a driveway" width="1050" height="1400" loading="lazy"></figure>
+            <figure><img src="images/car12.webp" alt="Detailed black pickup truck under palm trees" width="1050" height="1400" loading="lazy"></figure>
+          </div>
+        </section>
+        <section class="interior-work" aria-labelledby="interior-work-title">
+          <div class="results-heading">
+            <h3 id="interior-work-title">Interior Detailing</h3>
+            <p class="gallery-video-link"><a class="text-link" href="#featured-result">Watch the BMW before-and-after</a></p>
+          </div>
+          <div class="interior-grid">
+            <figure>
+              <img src="DB35.webp" alt="Detailed Mercedes-AMG dashboard, driver’s seat, and center console" width="960" height="1280" loading="lazy">
+              <figcaption>Mercedes-AMG · Front Cabin</figcaption>
+            </figure>
+            <figure>
+              <img src="3DB6.webp" alt="Detailed Mercedes-AMG rear seats and carpet" width="960" height="1280" loading="lazy">
+              <figcaption>Mercedes-AMG · Rear Cabin</figcaption>
+            </figure>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="section" id="reviews" aria-labelledby="reviews-title">
+      <div class="wrap action-layout">
+        <div>
+          <h2 id="reviews-title">Customer Reviews</h2>
+          <p class="intro">Had your vehicle serviced by N8 Detailz? Tell us what you booked and how it turned out.</p>
+        </div>
+        <details class="expand-form">
+          <summary class="btn">Leave a Review</summary>
+          <form class="tint-form" name="customer-review" method="POST" action="/review-thanks.html" data-netlify="true" netlify-honeypot="company-website">
       <input type="hidden" name="form-name" value="customer-review">
       <p hidden><label>Leave this field blank <input name="company-website" tabindex="-1" autocomplete="off"></label></p>
       <div class="tint-fields">
@@ -219,26 +1044,64 @@ header .logo img{position:absolute;inset:50% auto auto 0;transform:translateY(-5
       </div>
       <label class="review-consent"><input type="checkbox" name="publish-permission" value="Yes"> N8 Detailz may publish my first name, service, rating, and review on this website.</label>
       <button type="submit" class="btn">Submit Review</button>
-    </form></details>
-  </div>
-</section><section class="dark" id="contact" aria-labelledby="contact-title">
-  <div class="wrap">
-    <div class="section-head"><div><h2 id="contact-title">Contact N8 Detailz</h2></div></div>
-    <div class="contact-grid">
-      <div><h3>Get in Touch</h3><p><a href="tel:+16265394710">(626) 539-4710</a><br><a href="https://www.instagram.com/n8_detailz/" target="_blank" rel="noopener">Instagram @n8_detailz</a></p>
-      <div class="actions"><a class="btn" href="tel:+16265394710">Call Nathan</a><a class="btn outline" href="sms:+16265394710">Text Nathan</a></div></div>
-      <div><h3>Hours</h3><p>Every day, 8 AM–5 PM<br>Last Standard Appointment Start: 3 PM</p><p>Need an appointment outside regular hours? Call or text Nathan to check availability.</p></div>
-      <div><h3>Payment Options</h3><p>Card, Cash, Cash App, and Zelle.</p></div>
+    </form>
+        </details>
+      </div>
+    </section>
+
+    <section class="section band" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="section-head"><h2 id="contact-title">Contact N8 Detailz</h2></div>
+        <div class="contact-grid">
+          <div>
+            <h3>Get in Touch</h3>
+            <p><a class="contact-phone" href="tel:+16265394710">(626) 539-4710</a></p>
+            <p><a class="text-link" href="https://www.instagram.com/n8_detailz/" target="_blank" rel="noopener">Instagram @n8_detailz</a></p>
+            <div class="actions">
+              <a class="btn" href="tel:+16265394710">Call Nathan</a>
+              <a class="btn outline" href="sms:+16265394710">Text Nathan</a>
+            </div>
+          </div>
+          <div>
+            <h3>Hours</h3>
+            <p>Every day, 8 AM–5 PM<br>Last Standard Appointment Start: 3 PM</p>
+            <p>Need an appointment outside regular hours? Call or text Nathan to check availability.</p>
+          </div>
+          <div>
+            <h3>Payment Options</h3>
+            <p>Card, Cash, Cash App, and Zelle.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span><strong>N8 DETAILZ</strong> © 2026</span>
+      <span>Los Angeles &amp; Orange County</span>
+      <a class="text-link" href="#reviews">Customer Reviews</a>
+      <a class="text-link" href="#contact">Contact &amp; Hours</a>
+      <a class="text-link" href="https://www.instagram.com/n8_detailz/">Instagram @n8_detailz</a>
     </div>
-  </div>
-</section></main><footer><span><strong>N8 DETAILZ</strong> © 2026</span><span>Los Angeles &amp; Orange County</span><span><a href="#reviews">Customer Reviews</a></span><span><a href="#contact">Contact &amp; Hours</a></span><span><a href="https://www.instagram.com/n8_detailz/">Instagram @n8_detailz</a></span></footer><a class="btn mobile-book" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services?buttonTextColor=ffffff&amp;color=212121&amp;locale=en&amp;referrer=so" target="_blank" rel="noopener">Book Now</a>
+  </footer>
+
+  <script>
+    (() => {
+      const menu = document.querySelector('.mobile-nav');
+      menu.querySelector('nav').addEventListener('click', event => {
+        if (event.target.closest('a')) menu.open = false;
+      });
+      menu.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu.open) {
+          menu.open = false;
+          menu.querySelector('summary').focus();
+        }
+      });
+    })();
+  </script>
 <script>
 (() => {
-  const form = document.querySelector('form[name="tint-quote"]');
-  const year = form.elements.namedItem('vehicle-year');
-  const make = form.elements.namedItem('vehicle-make');
-  const model = form.elements.namedItem('vehicle-model');
-
   const models = {
     Acura: ['Integra', 'MDX', 'RDX', 'TLX', 'ZDX'],
     Audi: ['A3', 'A4', 'A5', 'A6', 'Q3', 'Q5', 'Q7', 'Q8', 'e-tron'],
@@ -272,6 +1135,10 @@ header .logo img{position:absolute;inset:50% auto auto 0;transform:translateY(-5
 
   const trims = {
     '2024:nissan:sentra': ['S', 'SV', 'SR'],
+    '2018:jeep:grand cherokee': ['Trackhawk'],
+    '2019:jeep:grand cherokee': ['Trackhawk'],
+    '2020:jeep:grand cherokee': ['Trackhawk'],
+    '2021:jeep:grand cherokee': ['Trackhawk'],
     '2024:honda:pilot': ['LX', 'Sport', 'EX-L', 'TrailSport', 'Touring', 'Elite']
   };
 
@@ -281,8 +1148,7 @@ header .logo img{position:absolute;inset:50% auto auto 0;transform:translateY(-5
   makeNames.set('chevy', 'Chevrolet');
   makeNames.set('vw', 'Volkswagen');
 
-  function setOptions(id, values) {
-    const list = document.getElementById(id);
+  function setOptions(list, values) {
     list.replaceChildren(...values.map(value => {
       const option = document.createElement('option');
       option.value = value;
@@ -290,26 +1156,34 @@ header .logo img{position:absolute;inset:50% auto auto 0;transform:translateY(-5
     }));
   }
 
-  function updateTrims() {
-    const vehicle = [year.value.trim(), key(make.value), key(model.value)].join(':');
-    setOptions('vehicle-trims', Object.hasOwn(trims, vehicle) ? trims[vehicle] : []);
-  }
+  setOptions(document.getElementById('vehicle-makes'), Object.keys(models));
 
-  function updateModels() {
-    const name = makeNames.get(key(make.value));
-    setOptions('vehicle-models', name ? models[name] : []);
-    updateTrims();
-  }
+  for (const form of document.querySelectorAll('form[name="tint-quote"], form[name="ppf-quote"]')) {
+    const year = form.elements.namedItem('vehicle-year');
+    const make = form.elements.namedItem('vehicle-make');
+    const model = form.elements.namedItem('vehicle-model');
+    const modelList = document.getElementById(model.getAttribute('list'));
+    const trimList = document.getElementById(form.elements.namedItem('vehicle-trim').getAttribute('list'));
 
-  setOptions('vehicle-makes', Object.keys(models));
-  make.addEventListener('input', updateModels);
-  model.addEventListener('input', updateTrims);
-  year.addEventListener('input', updateTrims);
-  window.addEventListener('pageshow', updateModels);
-  updateModels();
+    function updateTrims() {
+      const vehicle = [year.value.trim(), key(make.value), key(model.value)].join(':');
+      setOptions(trimList, Object.hasOwn(trims, vehicle) ? trims[vehicle] : []);
+    }
+
+    function updateModels() {
+      const name = makeNames.get(key(make.value));
+      setOptions(modelList, name ? models[name] : []);
+      updateTrims();
+    }
+
+    make.addEventListener('input', updateModels);
+    model.addEventListener('input', updateTrims);
+    year.addEventListener('input', updateTrims);
+    window.addEventListener('pageshow', updateModels);
+    updateModels();
+  }
 })();
 </script>
-
 <script>
 (() => {
   const track = document.querySelector('.results-track');
@@ -334,4 +1208,204 @@ header .logo img{position:absolute;inset:50% auto auto 0;transform:translateY(-5
   updateControls();
 })();
 </script>
-</body></html>
+  <script>
+(() => {
+  const form = document.querySelector('[name="detail-quote"]');
+  const fields = form.elements;
+  const currency = new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2
+  });
+  const packages = {
+    exterior: {name: 'Exterior Wash', small: 60, large: 80, url: 'https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/4RI4EL562QD26SFIQ4FMS73X'},
+    express: {name: 'Express Detail', small: 100, large: 120, url: 'https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/7UXBQWMNPJPBYH6SEAGYPWIZ'},
+    signature: {name: 'Signature Detail', small: 180, large: 220, url: 'https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/TSRAJGC7LDS7LLMLBFIZ7VVA'},
+    premium: {name: 'Premium Detail', small: 250, large: 300, url: 'https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/PRT2TQX777G7J3RQHBNDJCLL'},
+    interior: {name: 'Deep Interior Detail', small: 180, large: 220, url: 'https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/PORWL7MNRQH7PJWWWMENQIUU'}
+  };
+  const addOns = [
+    {field: 'seat-carpet-extraction', name: 'Cloth seat shampoo & carpet extraction', price: 60, reviewDeepClean: true},
+    {field: 'leather-conditioning', name: 'Leather conditioning', price: 25},
+    {field: 'pet-hair-removal', name: 'Pet hair removal', price: 25},
+    {field: 'odor-removal', name: 'Odor removal', price: 60},
+    {field: 'steam-cleaning', name: 'Steam cleaning', price: 40, reviewDeepClean: true},
+    {field: 'engine-bay-cleaning', name: 'Engine bay cleaning', price: 40},
+    {field: 'upholstery-review', name: 'Extra seat or carpet cleaning', price: null}
+  ];
+
+  const field = name => fields.namedItem(name);
+  const result = form.querySelector('[data-detail-result]');
+  const message = result.querySelector('[data-detail-message]');
+  const lines = result.querySelector('[data-detail-lines]');
+  const totals = result.querySelector('[data-detail-totals]');
+  const book = form.querySelector('[data-detail-book]');
+  const bookNote = form.querySelector('[data-detail-book-note]');
+
+  function toggleGroup(selector, active) {
+    const group = form.querySelector(selector);
+    group.hidden = !active;
+    group.disabled = !active;
+  }
+
+  function toggleAddOn(selector, name, active) {
+    form.querySelector(selector).hidden = !active;
+    field(name).disabled = !active;
+    if (!active) field(name).checked = false;
+  }
+
+  function addLine(label, amount) {
+    const name = document.createElement('dt');
+    name.textContent = label;
+    const value = document.createElement('dd');
+    value.textContent = amount;
+    lines.append(name, value);
+  }
+
+  function update() {
+    const scope = field('service-scope').value;
+    const size = field('vehicle-size').value;
+    const condition = field('interior-condition').value;
+    const seat = field('seat-material').value;
+    const hasInterior = scope === 'both' || scope === 'interior';
+    toggleGroup('[data-interior-fields]', hasInterior);
+    toggleGroup('[data-exterior-fields]', scope === 'both' || scope === 'exterior');
+    field('interior-condition').required = hasInterior;
+    field('seat-material').required = hasInterior;
+    toggleAddOn('[data-shampoo]', 'seat-carpet-extraction', seat === 'cloth');
+    toggleAddOn('[data-leather]', 'leather-conditioning', seat === 'leather');
+    toggleAddOn('[data-upholstery]', 'upholstery-review', Boolean(seat) && seat !== 'cloth');
+
+    lines.replaceChildren();
+    lines.hidden = true;
+    totals.hidden = true;
+    book.hidden = true;
+    bookNote.hidden = true;
+    book.removeAttribute('href');
+    field('estimate-summary').value = '';
+    field('estimated-total').value = '';
+    field('estimated-deposit').value = '';
+
+    if (!scope || !size || (hasInterior && (!condition || !seat))) {
+      message.textContent = 'Choose your service, vehicle size, and any applicable interior details to see an estimate.';
+      return;
+    }
+
+    let service = scope;
+    if (scope === 'both') {
+      service = {light: 'express', moderate: 'signature', heavy: 'premium', unsure: 'signature'}[condition];
+    }
+    const plan = packages[service];
+    const deepClean = service === 'interior' || service === 'premium';
+    const needsConditionReview = hasInterior && (condition === 'heavy' || condition === 'unsure');
+    const requested = addOns.filter(({field: name}) => field(name).checked && !field(name).matches(':disabled'));
+    let total = plan[size];
+    let needsReview = needsConditionReview;
+    addLine(plan.name, currency.format(total));
+    const summary = [plan.name + ': ' + currency.format(total)];
+    for (const addOn of requested) {
+      const needsAddOnReview = addOn.price === null ||
+        (hasInterior && needsConditionReview && addOn.field !== 'engine-bay-cleaning') ||
+        (deepClean && addOn.reviewDeepClean);
+      const price = needsAddOnReview ? 'Custom quote' : currency.format(addOn.price);
+      if (needsAddOnReview) needsReview = true;
+      else total += addOn.price;
+      addLine(addOn.name, price);
+      summary.push(addOn.name + ': ' + price);
+    }
+
+    const deposit = total * 0.2;
+    result.querySelector('[data-detail-total-label]').textContent = needsReview ? 'Estimated starting total' : 'Estimated total';
+    result.querySelector('[data-detail-deposit-label]').textContent = needsReview ? '20% at this starting total' : 'Estimated deposit (20%)';
+    result.querySelector('[data-detail-total]').textContent = currency.format(total);
+    result.querySelector('[data-detail-deposit]').textContent = currency.format(deposit);
+    message.textContent = needsReview
+      ? 'Send your request so Nathan can confirm any extra work, your final price, and your deposit.'
+      : 'Based on your selections. Final pricing depends on the vehicle’s condition.';
+    lines.hidden = false;
+    totals.hidden = false;
+
+    if (!requested.length && !needsReview) {
+      book.href = plan.url;
+      book.hidden = false;
+      bookNote.hidden = false;
+    }
+
+    field('estimate-summary').value = summary.join('; ') + (needsReview ? '; Review required' : '');
+    field('estimated-total').value = (needsReview ? 'Starting at ' : '') + currency.format(total);
+    field('estimated-deposit').value = currency.format(deposit) + (needsReview ? ' at the starting total' : '');
+  }
+
+  form.addEventListener('change', update);
+  form.addEventListener('submit', update);
+  window.addEventListener('pageshow', update);
+  update();
+
+  document.querySelector('a[href="#detail-estimate"]').addEventListener('click', () => {
+    document.getElementById('detail-estimate').open = true;
+  });
+})();
+
+(() => {
+  const form = document.querySelector('[name="tint-quote"]');
+  const field = name => form.elements.namedItem(name);
+  const message = form.querySelector('[data-tint-message]');
+  const coverage = field('windows');
+  const service = field('service-preference');
+  const addWindshield = field('include-front-windshield');
+  const acknowledgment = field('front-glass-acknowledgment');
+  const frontPairStartingPrice = 150;
+  const mobileCharge = 175;
+
+  function update() {
+    const frontPairOnly = coverage.value === 'Front side windows';
+    const windshieldOnly = coverage.value === 'Windshield only';
+    const asksForFront = ['Front side windows', 'All side windows and rear windshield', 'Windshield only', 'Other combination'].includes(coverage.value);
+    const rearShade = field('rear-shade');
+    rearShade.disabled = !coverage.value || frontPairOnly || windshieldOnly;
+    form.querySelector('[data-rear-shade]').hidden = rearShade.disabled;
+
+    addWindshield.disabled = !coverage.value || windshieldOnly;
+    if (addWindshield.disabled) addWindshield.checked = false;
+    form.querySelector('[data-extra-windshield]').hidden = addWindshield.disabled;
+    const extraWindshield = addWindshield.checked && !addWindshield.disabled;
+
+    const frontGlass = form.querySelector('[data-front-glass]');
+    frontGlass.hidden = !(asksForFront || extraWindshield);
+    frontGlass.disabled = frontGlass.hidden;
+    acknowledgment.required = !frontGlass.hidden;
+    if (frontGlass.hidden) acknowledgment.checked = false;
+
+    const area = field('service-area');
+    area.disabled = service.value === 'Drop-off';
+    area.required = service.value === 'Mobile';
+    form.querySelector('[data-tint-location]').hidden = area.disabled;
+
+    let estimate = 'Choose coverage and service preference to see available pricing.';
+    if (coverage.value && service.value) {
+      if (frontPairOnly) {
+        const total = frontPairStartingPrice + (service.value === 'Mobile' ? mobileCharge : 0);
+        estimate = 'Eligible front two windows start at $' + total;
+        if (service.value === 'Mobile') estimate += ' ($150 tint + $175 mobile service)';
+        if (service.value === 'Either') estimate += ' for drop-off or $' + (frontPairStartingPrice + mobileCharge) + ' for mobile service';
+        estimate += '.';
+        if (extraWindshield) estimate += ' We’ll confirm windshield eligibility and pricing separately.';
+        if (field('existing-film').value !== 'No') estimate += ' Any old-film removal is quoted separately.';
+      } else {
+        estimate = 'We’ll quote your ceramic tint after reviewing the vehicle and coverage.';
+        if (service.value !== 'Drop-off') estimate += ' Mobile service adds $' + mobileCharge + '.';
+      }
+    }
+    message.textContent = estimate;
+    field('estimate-summary').value = coverage.value && service.value ? estimate : '';
+  }
+
+  form.addEventListener('change', update);
+  form.addEventListener('submit', update);
+  window.addEventListener('pageshow', update);
+  update();
+})();
+  </script>
+</body>
+</html>
