@@ -140,22 +140,23 @@ main > section { scroll-margin-top: var(--header-height); }
   position: relative;
   isolation: isolate;
   display: grid;
-  align-items: center;
-  min-height: clamp(34rem, 68svh, 46rem);
+  align-items: start;
+  min-height: clamp(36rem, max(44vw, 72svh), 53rem);
   background: #0c0d0f;
 }
-.hero-photo { position: absolute; z-index: -2; inset: 0 0 0 26%; overflow: hidden; }
-.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 56%; filter: brightness(1.1); }
+.hero-photo { position: absolute; z-index: -2; inset: 0; max-width: 120rem; margin-inline: auto; overflow: hidden; }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 89%; }
 .hero::after {
   position: absolute;
   z-index: -1;
   inset: 0;
   background:
-    linear-gradient(90deg, #0c0d0f 0%, #0c0d0f 24%, #0c0d0fed 32%, #0c0d0f91 50%, #0c0d0f24 76%, #0c0d0f22 100%),
-    linear-gradient(0deg, #0c0d0fa8 0%, transparent 38%);
+    linear-gradient(90deg, #0c0d0feb 0%, #0c0d0fcf 20%, #0c0d0fa8 35%, #0c0d0f3b 56%, transparent 72%),
+    linear-gradient(180deg, #0c0d0f55 0%, transparent 38%),
+    linear-gradient(0deg, #0c0d0f70 0%, transparent 28%);
   content: "";
 }
-.hero-copy { padding-block: clamp(3rem, 7vw, 6rem); }
+.hero-copy { padding-block: clamp(2.8rem, 5vw, 5.3rem); }
 .hero h1 { width: fit-content; max-width: 100%; margin-bottom: 1.3rem; }
 .hero-title-main {
   display: block;
@@ -468,6 +469,9 @@ main > section { scroll-margin-top: var(--header-height); }
 }
 .footer-inner strong { color: var(--text); }
 
+@media (min-width: 120rem) {
+  .hero-photo { mask-image: linear-gradient(90deg, transparent, black 7%, black 93%, transparent); }
+}
 @media (max-width: 64rem) {
   .desktop-nav { display: none; }
   .header-inner { grid-template-columns: 1fr auto auto; }
@@ -514,25 +518,19 @@ main > section { scroll-margin-top: var(--header-height); }
   .package-guide { grid-template-columns: 1fr; }
   .guide-options { border-top: 1px solid var(--line); }
   .guide-options a:first-child { border-left: 0; }
-  .hero-photo { left: 15%; }
-  .hero::after {
-    background:
-      linear-gradient(90deg, #0c0d0f 10%, #0c0d0feb 24%, #0c0d0f88 48%, #0c0d0f16 93%),
-      linear-gradient(0deg, #0c0d0f91 0%, transparent 42%);
-  }
 }
 @media (max-width: 44rem) {
   :root { --header-height: 4rem; }
   .header-inner { gap: .55rem; }
   .logo { width: 6.15rem; height: 2.65rem; }
   .header-book { padding-inline: .7rem; font-size: .875rem; }
-  .hero { --photo-height: clamp(16rem, 79vw, 32rem); min-height: 0; align-items: end; }
+  .hero { --photo-height: clamp(13rem, 70vw, 31rem); min-height: 0; }
   .hero-photo, .hero::after { inset: 0 0 auto; height: var(--photo-height); }
-  .hero-photo img { object-position: 50% 58%; }
+  .hero-photo img { object-position: 50% 100%; }
   .hero::after {
-    background: linear-gradient(0deg, #0c0d0f 0%, #0c0d0fdd 20%, #0c0d0f42 56%, #0c0d0f08 100%);
+    background: linear-gradient(0deg, #0c0d0f 0%, #0c0d0fdb 9%, #0c0d0f65 24%, transparent 50%);
   }
-  .hero-copy { padding-top: clamp(11.3rem, 52vw, 20rem); padding-bottom: 2.2rem; }
+  .hero-copy { padding-top: calc(var(--photo-height) - 1.7rem); padding-bottom: 2.2rem; }
   .hero h1 { margin-bottom: .8rem; }
   .hero-title-main { font-size: clamp(2.75rem, 10.4vw, 4.6rem); }
   .hero-location { margin-top: .52rem; text-wrap: wrap; }
@@ -602,7 +600,7 @@ main > section { scroll-margin-top: var(--header-height); }
   <main id="main-content" tabindex="-1">
     <section class="hero" id="home" aria-labelledby="hero-title">
       <figure class="hero-photo">
-        <img src="images/car1.webp" alt="Red sports car detailed by N8 Detailz" width="1050" height="1400" fetchpriority="high">
+        <img src="mclaren-van-hero.webp" srcset="mclaren-van-hero-small.webp 960w, mclaren-van-hero.webp 1920w" sizes="(min-width: 120rem) 120rem, 100vw" alt="Red McLaren beside the open N8 Detailz mobile detailing van" width="1920" height="1440" fetchpriority="high">
       </figure>
       <div class="wrap hero-copy">
         <h1 id="hero-title">
