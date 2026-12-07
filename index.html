@@ -208,14 +208,19 @@ main > section { scroll-margin-top: var(--header-height); }
 .feature img { width: 100%; height: auto; }
 .coating-photo img { aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 57%; }
 .feature .section-copy p { max-width: 58ch; }
-.coating-options { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
-.coating-options li {
-  border: 1px solid #54555c;
-  border-radius: 4px;
-  padding: .32rem .65rem;
-  color: var(--text);
-  font-size: .875rem;
-}
+.service-rates { margin-top: .9rem; }
+.service-rates > .rate-table, .service-rates > .form-note { margin-top: .75rem; }
+.service-rates h3 { margin-top: 1.15rem; font-size: 1.1rem; }
+.rate-table { width: 100%; border-collapse: collapse; font-size: .9rem; line-height: 1.35; }
+.rate-table th, .rate-table td { padding: .65rem .35rem; border-bottom: 1px solid var(--line); }
+.rate-table th { text-align: start; }
+.rate-table thead th { color: var(--muted); font-size: .8rem; }
+.rate-table th:first-child { padding-left: 0; }
+.rate-table th:not(:first-child), .rate-table td { text-align: end; }
+.rate-table td { color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rate-table a { color: var(--text); }
+.rate-table a:hover { color: var(--accent); }
+.rate-table small { display: block; margin-top: .2rem; color: var(--muted); font-size: .8rem; font-weight: 400; }
 
 .package-guide {
   display: grid;
@@ -662,18 +667,18 @@ main > section { scroll-margin-top: var(--header-height); }
                     </label>
                   </div>
                   <div class="quote-checks">
-                    <label class="check-row" data-shampoo><input type="checkbox" name="seat-carpet-extraction" value="Yes"> Cloth seat shampoo &amp; carpet extraction <span>$60*</span></label>
+                    <label class="check-row" data-shampoo><input type="checkbox" name="seat-carpet-extraction" value="Yes"> Cloth seat shampoo &amp; carpet extraction <span>$100*</span></label>
                     <label class="check-row" data-upholstery><input type="checkbox" name="upholstery-review" value="Yes"> Extra seat or carpet cleaning <span>Custom quote</span></label>
-                    <label class="check-row" data-leather><input type="checkbox" name="leather-conditioning" value="Yes"> Leather conditioning <span>$25</span></label>
-                    <label class="check-row"><input type="checkbox" name="pet-hair-removal" value="Yes"> Pet hair removal <span>$25*</span></label>
-                    <label class="check-row"><input type="checkbox" name="odor-removal" value="Yes"> Odor removal <span>$60*</span></label>
-                    <label class="check-row"><input type="checkbox" name="steam-cleaning" value="Yes"> Steam cleaning <span>$40*</span></label>
+                    <label class="check-row" data-leather><input type="checkbox" name="leather-conditioning" value="Yes"> Leather conditioning <span>$35</span></label>
+                    <label class="check-row"><input type="checkbox" name="pet-hair-removal" value="Yes"> Pet hair removal <span>$35*</span></label>
+                    <label class="check-row"><input type="checkbox" name="odor-removal" value="Yes"> Odor removal <span>$75*</span></label>
+                    <label class="check-row"><input type="checkbox" name="steam-cleaning" value="Yes"> Steam cleaning <span>$50*</span></label>
                   </div>
                   <p class="form-note">*For heavy interiors or overlapping package services, we confirm the add-on price in your quote.</p>
                 </fieldset>
                 <fieldset class="quote-group" data-exterior-fields>
                   <legend>Exterior</legend>
-                  <label class="check-row"><input type="checkbox" name="engine-bay-cleaning" value="Yes"> Engine bay cleaning <span>$40</span></label>
+                  <label class="check-row"><input type="checkbox" name="engine-bay-cleaning" value="Yes"> Engine bay cleaning <span>$50</span></label>
                 </fieldset>
               </div>
               <div class="estimate-card">
@@ -745,7 +750,7 @@ main > section { scroll-margin-top: var(--header-height); }
             <img class="package-image" src="images/car10.webp" alt="Black Mercedes-Benz" width="1050" height="1400" loading="lazy">
             <div class="package-content">
               <h3>Premium Detail</h3>
-              <p class="package-rate">Starting at <strong>$250</strong></p>
+              <p class="package-rate">Starting at <strong>$290</strong></p>
               <p class="package-fit">For a deeper inside-and-out reset.</p>
               <ul class="package-includes">
                 <li>Detailed interior cleaning</li>
@@ -760,7 +765,7 @@ main > section { scroll-margin-top: var(--header-height); }
           <article class="package">
             <div class="package-content">
               <h3>Clay &amp; Seal</h3>
-              <p class="package-rate">Starting at <strong>$160</strong></p>
+              <p class="package-rate">Starting at <strong>$185</strong></p>
               <p class="package-fit">For rough paint that needs longer protection.</p>
               <ul class="package-includes">
                 <li>Iron removal and clay treatment</li>
@@ -772,7 +777,7 @@ main > section { scroll-margin-top: var(--header-height); }
           <article class="package">
             <div class="package-content">
               <h3>Clay &amp; Wax</h3>
-              <p class="package-rate">Starting at <strong>$200</strong></p>
+              <p class="package-rate">Starting at <strong>$225</strong></p>
               <p class="package-fit">For exterior gloss and a smoother finish.</p>
               <ul class="package-includes">
                 <li>Iron removal and clay treatment</li>
@@ -782,6 +787,33 @@ main > section { scroll-margin-top: var(--header-height); }
             </div>
           </article>
         </div>
+
+        <details class="expand-form service-rates">
+          <summary class="btn outline">See Pricing by Vehicle Size</summary>
+          <table class="rate-table" aria-label="Detailing prices by vehicle size">
+            <thead><tr><th scope="col">Package</th><th scope="col">Sedan /<br> Small SUV</th><th scope="col">Large Truck /<br> SUV</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a class="text-link" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/4RI4EL562QD26SFIQ4FMS73X" target="_blank" rel="noopener">Exterior Wash</a></th><td>$60</td><td>$95</td></tr>
+              <tr><th scope="row"><a class="text-link" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/7UXBQWMNPJPBYH6SEAGYPWIZ" target="_blank" rel="noopener">Express Detail</a></th><td>$100</td><td>$150</td></tr>
+              <tr><th scope="row"><a class="text-link" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/TSRAJGC7LDS7LLMLBFIZ7VVA" target="_blank" rel="noopener">Signature Detail</a></th><td>$210</td><td>$250</td></tr>
+              <tr><th scope="row"><a class="text-link" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/PORWL7MNRQH7PJWWWMENQIUU" target="_blank" rel="noopener">Deep Interior Detail</a></th><td>$210</td><td>$260</td></tr>
+              <tr><th scope="row"><a class="text-link" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/PRT2TQX777G7J3RQHBNDJCLL" target="_blank" rel="noopener">Premium Detail</a></th><td>$290</td><td>$350</td></tr>
+              <tr><th scope="row"><a class="text-link" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/XGSBNFT6ITKN73EHCLXTV2QN" target="_blank" rel="noopener">N8 Special</a></th><td>$350</td><td>$425</td></tr>
+              <tr><th scope="row"><a class="text-link" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/WG2SEUZU3QXTJLILWJAS6DR2" target="_blank" rel="noopener">Clay &amp; Seal</a></th><td>$185</td><td>$230</td></tr>
+              <tr><th scope="row"><a class="text-link" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/UDRLXL7JZKZSFYN6NNSALISV" target="_blank" rel="noopener">Clay &amp; Wax</a></th><td>$225</td><td>$280</td></tr>
+            </tbody>
+          </table>
+          <h3>Additional Services</h3>
+          <table class="rate-table" aria-label="Additional service prices">
+            <thead><tr><th scope="col">Service</th><th scope="col">Price</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a class="text-link" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/FHOXRLLKMDMOWH2J56NM7HUO" target="_blank" rel="noopener">Motorcycle Detail</a></th><td>$65</td></tr>
+              <tr><th scope="row"><a class="text-link" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/KRNAWPU5QGQ4JABOMVVPI3BN" target="_blank" rel="noopener">Headlight Restoration</a></th><td>$100</td></tr>
+              <tr><th scope="row"><a class="text-link" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/53BU2OHD3WF3M2UWXXLNUE3K" target="_blank" rel="noopener">Four-Wheel Ceramic Coating</a></th><td>$350</td></tr>
+            </tbody>
+          </table>
+          <p class="form-note">Truck bed cleaning is $75 and trim restoration is $140. To add either to your detail, include it in your estimate request.</p>
+        </details>
 
         <aside class="service-result" id="featured-result" aria-labelledby="featured-result-title">
           <figure>
@@ -806,12 +838,16 @@ main > section { scroll-margin-top: var(--header-height); }
         </figure>
         <div class="section-copy">
           <h2 id="coatings-title">Paint Correction &amp; Ceramic Coating</h2>
-          <p>Restore clarity and gloss with professional paint enhancement, then protect your finish with a professionally installed ceramic coating. We offer paint correction and multi-surface coating options tailored to your vehicle.</p>
-          <ul class="coating-options">
-            <li>Certified Installer</li>
-            <li>5-Year Paint Coating Option</li>
-          </ul>
-          <div class="actions"><a class="btn" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/QYCVFPA7X3GBXVGHWPKIO7XZ" target="_blank" rel="noopener">Book Paint Correction + 5-Year Coating</a></div>
+          <p>Restore gloss and protect your paint with a ceramic coating from a certified installer. Choose a package to check availability in Square.</p>
+          <table class="rate-table" aria-label="Ceramic coating prices by vehicle size">
+            <thead><tr><th scope="col">Package</th><th scope="col">Sedan /<br> Small SUV</th><th scope="col">Large Truck /<br> SUV</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a class="text-link" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/RTN6OJKMYPKSZA56ARKKHDT4" target="_blank" rel="noopener">Paint Enhancement + 3-Year Coating</a><small>No warranty</small></th><td>$650</td><td>$800</td></tr>
+              <tr><th scope="row"><a class="text-link" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/EVXSF4YCVGNI6F3VTHYWZJIZ" target="_blank" rel="noopener">Paint Enhancement + 5-Year Coating</a><small>5-year limited paint warranty</small></th><td>$750</td><td>$900</td></tr>
+              <tr><th scope="row"><a class="text-link" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/QYCVFPA7X3GBXVGHWPKIO7XZ" target="_blank" rel="noopener">1-Step Correction + 5-Year Coating</a><small>5-year limited paint warranty</small></th><td>$900</td><td>$1,100</td></tr>
+              <tr><th scope="row"><a class="text-link" href="https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/V5YGYMBD4IOKJAE76SKTZE2K" target="_blank" rel="noopener">1-Step Correction + 7-Year Coating</a></th><td>$1,100</td><td>$1,450</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -1225,17 +1261,17 @@ main > section { scroll-margin-top: var(--header-height); }
   const packages = {
     exterior: {name: 'Exterior Wash', small: 60, large: 95, url: 'https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/4RI4EL562QD26SFIQ4FMS73X'},
     express: {name: 'Express Detail', small: 100, large: 150, url: 'https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/7UXBQWMNPJPBYH6SEAGYPWIZ'},
-    signature: {name: 'Signature Detail', small: 180, large: 220, url: 'https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/TSRAJGC7LDS7LLMLBFIZ7VVA'},
-    premium: {name: 'Premium Detail', small: 250, large: 300, url: 'https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/PRT2TQX777G7J3RQHBNDJCLL'},
-    interior: {name: 'Deep Interior Detail', small: 180, large: 220, url: 'https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/PORWL7MNRQH7PJWWWMENQIUU'}
+    signature: {name: 'Signature Detail', small: 210, large: 250, url: 'https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/TSRAJGC7LDS7LLMLBFIZ7VVA'},
+    premium: {name: 'Premium Detail', small: 290, large: 350, url: 'https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/PRT2TQX777G7J3RQHBNDJCLL'},
+    interior: {name: 'Deep Interior Detail', small: 210, large: 260, url: 'https://book.squareup.com/appointments/xxbpqu1njaesru/location/LGVWMHJM33BS7/services/PORWL7MNRQH7PJWWWMENQIUU'}
   };
   const addOns = [
-    {field: 'seat-carpet-extraction', name: 'Cloth seat shampoo & carpet extraction', price: 60, reviewDeepClean: true},
-    {field: 'leather-conditioning', name: 'Leather conditioning', price: 25},
-    {field: 'pet-hair-removal', name: 'Pet hair removal', price: 25},
-    {field: 'odor-removal', name: 'Odor removal', price: 60},
-    {field: 'steam-cleaning', name: 'Steam cleaning', price: 40, reviewDeepClean: true},
-    {field: 'engine-bay-cleaning', name: 'Engine bay cleaning', price: 40},
+    {field: 'seat-carpet-extraction', name: 'Cloth seat shampoo & carpet extraction', price: 100, reviewDeepClean: true},
+    {field: 'leather-conditioning', name: 'Leather conditioning', price: 35},
+    {field: 'pet-hair-removal', name: 'Pet hair removal', price: 35},
+    {field: 'odor-removal', name: 'Odor removal', price: 75},
+    {field: 'steam-cleaning', name: 'Steam cleaning', price: 50, reviewDeepClean: true},
+    {field: 'engine-bay-cleaning', name: 'Engine bay cleaning', price: 50},
     {field: 'upholstery-review', name: 'Extra seat or carpet cleaning', price: null}
   ];
 
