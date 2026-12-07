@@ -766,7 +766,7 @@ main > section { scroll-margin-top: var(--header-height); }
                 <p class="form-note form-followup" data-detail-book-note hidden>Select the same vehicle size in Square to see availability and any deposit due at checkout.</p>
                 <a class="btn" href="#detail-quote-contact" data-detail-request hidden>Request This Quote</a>
               </div>
-              <fieldset class="quote-group quote-contact" id="detail-quote-contact">
+              <fieldset class="quote-group quote-contact" id="detail-quote-contact" tabindex="-1">
                 <legend>Request Your Quote</legend>
                 <div class="quote-fields">
                   <label>Name<input name="customer-name" autocomplete="name" maxlength="100" required></label>
@@ -1505,7 +1505,6 @@ main > section { scroll-margin-top: var(--header-height); }
       field('vehicle-size').focus({preventScroll: true});
     });
   }
-  requestQuote.addEventListener('click', () => field('customer-name').focus({preventScroll: true}));
 })();
 
 (() => {
