@@ -759,7 +759,7 @@ main > section { scroll-margin-top: var(--header-height); }
                   <dl class="estimate-lines" data-detail-lines hidden></dl>
                   <div class="estimate-totals" data-detail-totals hidden>
                     <p><span data-detail-total-label>Estimated total</span><strong data-detail-total></strong></p>
-                    <p><span data-detail-deposit-label>Estimated deposit (20%)</span><strong data-detail-deposit></strong></p>
+                    <p><span data-detail-deposit-label>Estimated deposit</span><strong data-detail-deposit></strong></p>
                   </div>
                 </div>
                 <a class="btn outline" data-detail-book target="_blank" rel="noopener" hidden>Book This Package in Square</a>
@@ -1327,6 +1327,7 @@ main > section { scroll-margin-top: var(--header-height); }
 (() => {
   const form = document.querySelector('[name="detail-quote"]');
   const fields = form.elements;
+  const depositPercentage = 25;
   const currency = new Intl.NumberFormat('en-US', {
     style: 'currency',
     currency: 'USD',
@@ -1464,9 +1465,11 @@ main > section { scroll-margin-top: var(--header-height); }
       summary.push(addOn.name + ': ' + price);
     }
 
-    const deposit = total * 0.2;
+    const deposit = total * depositPercentage / 100;
     result.querySelector('[data-detail-total-label]').textContent = needsReview ? 'Estimated starting total' : 'Estimated total';
-    result.querySelector('[data-detail-deposit-label]').textContent = needsReview ? '20% at this starting total' : 'Estimated deposit (20%)';
+    result.querySelector('[data-detail-deposit-label]').textContent = needsReview
+      ? `${depositPercentage}% at this starting total`
+      : `Estimated deposit (${depositPercentage}%)`;
     result.querySelector('[data-detail-total]').textContent = currency.format(total);
     result.querySelector('[data-detail-deposit]').textContent = currency.format(deposit);
     message.textContent = needsReview
