@@ -364,18 +364,18 @@ main > section { scroll-margin-top: var(--header-height); }
 .front-glass { margin-top: .15rem; }
 .front-glass > .form-note { margin-top: 0; }
 .tint-estimate { margin-top: .9rem; }
-.shade-guide { margin-top: 1.55rem; }
-.shade-guide figcaption { margin-bottom: .6rem; font-size: 1.1rem; font-weight: 700; }
-.shade-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; margin: 0 0 .5rem; padding: 0; list-style: none; }
-.shade-grid li { overflow: hidden; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); }
-.shade-grid strong { display: block; padding: .2rem .6rem; font-size: .9rem; }
-.shade-sample {
-  display: block;
-  aspect-ratio: 16 / 9;
-  background-image: linear-gradient(rgb(0 0 0 / var(--shade-opacity)), rgb(0 0 0 / var(--shade-opacity))), url("images/car1.webp");
-  background-position: center 37%;
-  background-size: cover;
+.tint-layout {
+  grid-template-areas: "tint-info tint-form" "tint-guide tint-form";
+  grid-template-rows: auto 1fr;
+  row-gap: 1.35rem;
 }
+.tint-intro { grid-area: tint-info; }
+.tint-layout > details { grid-area: tint-form; }
+.tint-estimate-price { display: block; margin-top: .35rem; color: var(--accent); font-size: 1.65rem; }
+.shade-guide { grid-area: tint-guide; }
+.shade-guide figcaption { margin-bottom: .6rem; font-size: 1.1rem; font-weight: 700; }
+.shade-guide img { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+.shade-guide .form-note { margin-top: .55rem; }
 .coverage-options { margin: 1rem 0 0; }
 .coverage-options div { padding-block: .65rem; border-top: 1px solid var(--line); }
 .coverage-options dt { font-weight: 700; }
@@ -507,6 +507,7 @@ main > section { scroll-margin-top: var(--header-height); }
   .hero-location { margin-top: .52rem; text-wrap: wrap; }
   .hero-facts { margin-top: 1.05rem; }
   .feature, .action-layout, .contact-grid, .quote-layout { grid-template-columns: 1fr; }
+  .tint-layout { grid-template-areas: "tint-info" "tint-form" "tint-guide"; grid-template-rows: auto; }
   .quote-layout > .estimate-card { position: static; }
   .coating-photo { grid-row: 2; }
   .section-head { display: grid; align-items: start; }
@@ -816,27 +817,15 @@ main > section { scroll-margin-top: var(--header-height); }
     </section>
 
     <section class="section" id="tint" aria-labelledby="tint-title">
-      <div class="wrap action-layout">
-        <div>
+      <div class="wrap action-layout tint-layout">
+        <div class="tint-intro">
           <h2 id="tint-title">Window Tint</h2>
-          <p class="intro">We install ceramic window tint by drop-off. Tell us which windows you want covered and which shade you prefer for the rear glass.</p>
+          <p class="intro">Ceramic window tint by drop-off. Choose your vehicle size and window coverage to see available pricing before you send a request.</p>
           <dl class="tint-rates">
             <div><dt>Eligible Front Two Windows</dt><dd>Starting at $150</dd></div>
             <div><dt>Drop-Off Tinting</dt><dd>No additional fee</dd></div>
             <div><dt>Mobile Tinting</dt><dd>Coming soon</dd></div>
           </dl>
-          <figure class="shade-guide" aria-labelledby="shade-title" aria-describedby="shade-note">
-            <figcaption id="shade-title">Compare Tint Shades</figcaption>
-            <ul class="shade-grid">
-              <li><span class="shade-sample" style="--shade-opacity: .75"></span><strong>5%</strong></li>
-              <li><span class="shade-sample" style="--shade-opacity: .58"></span><strong>15%</strong></li>
-              <li><span class="shade-sample" style="--shade-opacity: .52"></span><strong>20%</strong></li>
-              <li><span class="shade-sample" style="--shade-opacity: .42"></span><strong>30%</strong></li>
-              <li><span class="shade-sample" style="--shade-opacity: .37"></span><strong>35%</strong></li>
-              <li><span class="shade-sample" style="--shade-opacity: .26"></span><strong>50%</strong></li>
-            </ul>
-            <p class="form-note" id="shade-note">Illustrated light transmission. Lower percentages let less light through. Factory glass and lighting affect the final look. We confirm shade availability with your quote.</p>
-          </figure>
         </div>
         <details class="expand-form">
           <summary class="btn">Request a Tint Quote</summary>
@@ -847,14 +836,13 @@ main > section { scroll-margin-top: var(--header-height); }
             <input type="hidden" name="service-preference" value="Drop-off">
             <input type="hidden" name="estimate-summary">
             <div class="quote-fields">
-              <label>Vehicle Year<input name="vehicle-year" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="2024" required></label>
-              <p class="form-note quote-full" id="vehicle-suggestion-help">Start typing for suggestions, or enter your vehicle details manually.</p>
-              <label>Vehicle Make<input name="vehicle-make" list="vehicle-makes" autocomplete="off" maxlength="60" placeholder="Nissan" aria-describedby="vehicle-suggestion-help" required></label>
-              <label>Vehicle Model<input name="vehicle-model" list="vehicle-models" autocomplete="off" maxlength="60" placeholder="Sentra" required></label>
-              <label>Trim (optional)<input name="vehicle-trim" list="vehicle-trims" autocomplete="off" maxlength="60" placeholder="SV"></label>
-              <datalist id="vehicle-makes"></datalist>
-              <datalist id="vehicle-models"></datalist>
-              <datalist id="vehicle-trims"></datalist>
+              <label class="quote-full">Vehicle Size
+                <select name="vehicle-size" required>
+                  <option value="">Select vehicle size</option>
+                  <option>Sedan / Small SUV</option>
+                  <option>Large Truck / SUV</option>
+                </select>
+              </label>
               <label class="quote-full">Which windows would you like covered?
                 <select name="windows" required>
                   <option value="">Select coverage</option>
@@ -871,11 +859,11 @@ main > section { scroll-margin-top: var(--header-height); }
                 <select name="rear-shade">
                   <option value="">Help me choose</option>
                   <option>5%</option><option>15%</option><option>20%</option>
-                  <option>30%</option><option>35%</option><option>50%</option>
+                  <option>35%</option><option>50%</option><option>70%</option>
                 </select>
               </label>
               <label class="check-row quote-full" data-extra-windshield><input type="checkbox" name="include-front-windshield" value="Yes"> Ask about adding the front windshield</label>
-              <label>Existing Tint to Remove?
+              <label class="quote-full">Existing Tint to Remove?
                 <select name="existing-film" required>
                   <option value="">Select an option</option>
                   <option value="No">No</option>
@@ -883,22 +871,31 @@ main > section { scroll-margin-top: var(--header-height); }
                   <option value="Not sure">Not sure</option>
                 </select>
               </label>
-              <fieldset class="quote-group quote-full front-glass" data-front-glass>
-                <legend>Front Glass Acknowledgment</legend>
-                <p class="form-note">California limits aftermarket film on the front side windows and windshield. N8 Detailz will review your glass and quote eligible options. <a class="text-link" href="https://www.chp.ca.gov/faq" target="_blank" rel="noopener">California Highway Patrol guidance</a></p>
-                <label class="check-row"><input type="checkbox" name="front-glass-acknowledgment" value="Acknowledged"> I understand the front glass restrictions and am responsible for keeping my vehicle compliant, including any citations for operating it.</label>
-              </fieldset>
-              <label class="quote-full">Anything else? (optional)
-                <textarea name="notes" rows="3" maxlength="1200" placeholder="List any other windows or details you want us to review"></textarea>
-              </label>
             </div>
-            <div class="estimate-card tint-estimate" aria-live="polite">
+            <div class="estimate-card tint-estimate" aria-live="polite" aria-atomic="true">
               <h3>Your Tint Estimate</h3>
-              <p class="form-note" data-tint-message>Choose your window coverage to see available pricing.</p>
+              <strong class="tint-estimate-price" data-tint-price hidden></strong>
+              <p class="form-note" data-tint-message>Choose your vehicle size and window coverage to see available pricing.</p>
             </div>
             <fieldset class="quote-group">
               <legend>Request Your Quote</legend>
               <div class="quote-fields">
+                <label>Vehicle Year<input name="vehicle-year" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="2024" required></label>
+                <p class="form-note quote-full" id="vehicle-suggestion-help">Start typing for suggestions, or enter your vehicle details manually.</p>
+                <label>Vehicle Make<input name="vehicle-make" list="vehicle-makes" autocomplete="off" maxlength="60" placeholder="Nissan" aria-describedby="vehicle-suggestion-help" required></label>
+                <label>Vehicle Model<input name="vehicle-model" list="vehicle-models" autocomplete="off" maxlength="60" placeholder="Sentra" required></label>
+                <label>Trim (optional)<input name="vehicle-trim" list="vehicle-trims" autocomplete="off" maxlength="60" placeholder="SV"></label>
+                <datalist id="vehicle-makes"></datalist>
+                <datalist id="vehicle-models"></datalist>
+                <datalist id="vehicle-trims"></datalist>
+                <fieldset class="quote-group quote-full front-glass" data-front-glass>
+                  <legend>Front Glass Acknowledgment</legend>
+                  <p class="form-note">California limits aftermarket film on the front side windows and windshield. N8 Detailz will review your glass and quote eligible options. <a class="text-link" href="https://www.chp.ca.gov/faq" target="_blank" rel="noopener">California Highway Patrol guidance</a></p>
+                  <label class="check-row"><input type="checkbox" name="front-glass-acknowledgment" value="Acknowledged"> I understand the front glass restrictions and am responsible for keeping my vehicle compliant, including any citations for operating it.</label>
+                </fieldset>
+                <label class="quote-full">Anything else? (optional)
+                  <textarea name="notes" rows="3" maxlength="1200" placeholder="List any other windows or details you want us to review"></textarea>
+                </label>
                 <label>Name<input name="customer-name" autocomplete="name" maxlength="100" required></label>
                 <label>Email<input type="email" name="email" autocomplete="email" maxlength="150" required></label>
                 <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel" maxlength="35"></label>
@@ -907,6 +904,11 @@ main > section { scroll-margin-top: var(--header-height); }
             </fieldset>
           </form>
         </details>
+        <figure class="shade-guide" aria-labelledby="shade-title" aria-describedby="shade-note">
+          <figcaption id="shade-title">Compare MERO Tint Shades</figcaption>
+          <img src="mero-tint-shades.webp" width="1600" height="1600" loading="lazy" alt="MERO’s tint comparison on the same SUV at 5%, 15%, 20%, 35%, 50%, and 70% visible light transmission">
+          <p class="form-note" id="shade-note">Lower percentages let less light through. The illustration compares shades, and the final look depends on your factory glass and lighting. We’ll confirm shade availability with your quote.</p>
+        </figure>
       </div>
     </section>
 
@@ -1343,11 +1345,18 @@ main > section { scroll-margin-top: var(--header-height); }
 (() => {
   const form = document.querySelector('[name="tint-quote"]');
   const field = name => form.elements.namedItem(name);
+  const price = form.querySelector('[data-tint-price]');
   const message = form.querySelector('[data-tint-message]');
   const coverage = field('windows');
+  const size = field('vehicle-size');
   const addWindshield = field('include-front-windshield');
   const acknowledgment = field('front-glass-acknowledgment');
-  const frontPairStartingPrice = 150;
+  const startingRates = {
+    'Front side windows': {'Sedan / Small SUV': 150, 'Large Truck / SUV': 150}
+  };
+  const money = new Intl.NumberFormat('en-US', {
+    style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 2
+  });
 
   function update() {
     const frontPairOnly = coverage.value === 'Front side windows';
@@ -1368,19 +1377,24 @@ main > section { scroll-margin-top: var(--header-height); }
     acknowledgment.required = !frontGlass.hidden;
     if (frontGlass.hidden) acknowledgment.checked = false;
 
-    let estimate = 'Choose your window coverage to see available pricing.';
-    if (coverage.value) {
-      if (frontPairOnly) {
-        estimate = 'Eligible front two windows start at $' + frontPairStartingPrice + ' for drop-off.';
-        if (extraWindshield) estimate += ' We’ll confirm windshield eligibility and pricing separately.';
-        const existingFilm = field('existing-film').value;
-        if (existingFilm === 'Yes' || existingFilm === 'Not sure') estimate += ' Any old-film removal is quoted separately.';
-      } else {
-        estimate = 'We’ll confirm your drop-off tint quote after reviewing your vehicle and window coverage.';
-      }
+    const hasSelection = Boolean(coverage.value && size.value);
+    const base = startingRates[coverage.value]?.[size.value];
+    const estimate = base === undefined ? '' : money.format(base);
+    price.hidden = !estimate;
+    price.textContent = estimate ? 'From ' + estimate : '';
+
+    let note = 'Choose your vehicle size and window coverage to see available pricing.';
+    if (estimate) {
+      note = 'Drop-off ceramic tint for the selected windows.';
+      if (asksForFront) note += ' Front glass is subject to eligibility review.';
+      if (extraWindshield) note += ' Front windshield pricing is separate.';
+      const existingFilm = field('existing-film').value;
+      if (existingFilm === 'Yes' || existingFilm === 'Not sure') note += ' Old-film removal is quoted separately.';
+    } else if (hasSelection) {
+      note = 'Send your vehicle and coverage details for a drop-off price.';
     }
-    message.textContent = estimate;
-    field('estimate-summary').value = coverage.value ? estimate : '';
+    message.textContent = note;
+    field('estimate-summary').value = hasSelection ? [price.textContent, note].filter(Boolean).join(' — ') : '';
   }
 
   form.addEventListener('change', update);
