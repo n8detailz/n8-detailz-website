@@ -408,10 +408,54 @@ main > section { scroll-margin-top: var(--header-height); }
 .shade-guide figcaption { margin-bottom: .6rem; font-size: 1.1rem; font-weight: 700; }
 .shade-guide img { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
 .shade-guide .form-note { margin-top: .55rem; }
-.coverage-options { margin: 1rem 0 0; }
-.coverage-options div { padding-block: .65rem; border-top: 1px solid var(--line); }
-.coverage-options dt { font-weight: 700; }
-.coverage-options dd { margin: .12rem 0 0; color: var(--muted); }
+#ppf .section-head .intro { max-width: 44ch; }
+.ppf-packages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+.ppf-package, .ppf-add-on, .ppf-form { border: 1px solid var(--line); border-radius: var(--radius); }
+.ppf-package { display: flex; flex-direction: column; align-items: start; gap: .65rem; padding: clamp(1rem, 2vw, 1.55rem); background: var(--panel); }
+.ppf-package h3 { font-size: clamp(1.3rem, 2vw, 1.65rem); }
+.ppf-package p:not(.package-rate), .ppf-add-on p:not(.package-rate) { color: var(--muted); }
+.ppf-package .text-link { margin-top: auto; padding-top: .25rem; }
+.ppf-package .package-rate strong { font-size: 1.45rem; }
+.ppf-add-on { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem 1.25rem; margin-top: .8rem; padding: 1rem clamp(1rem, 2vw, 1.55rem); background: var(--panel); }
+.ppf-add-on h3 { margin-bottom: .25rem; font-size: 1.15rem; }
+.ppf-form { scroll-margin-top: calc(var(--header-height) + 1rem); margin-top: 1.6rem; padding: clamp(.9rem, 3vw, 2rem); background: var(--background); }
+.ppf-form h3 { margin-bottom: 1.1rem; }
+.ppf-vehicle-fields { grid-template-columns: minmax(4.5rem, .55fr) 1fr 1.3fr 1fr; }
+.ppf-configurator { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); align-items: start; gap: clamp(1rem, 3vw, 2rem); margin-top: 1.25rem; }
+.ppf-choices { gap: .75rem; }
+.ppf-windshield { display: flex; align-items: start; gap: .65rem; margin-top: .8rem; padding: .7rem; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
+.ppf-windshield input { flex: 0 0 1rem; width: 1rem; height: 1rem; margin: .28rem 0 0; accent-color: var(--red); }
+.ppf-windshield strong { display: block; font-size: .9rem; line-height: 1.4; }
+.ppf-windshield small { display: block; margin-top: .15rem; color: var(--muted); font-size: .825rem; }
+.ppf-add-on-rate { flex-shrink: 0; margin-left: auto; color: var(--accent); font-size: .81rem; font-weight: 700; }
+.ppf-coverage-details { margin-top: .85rem; }
+.ppf-estimate { color: var(--accent); font-size: 1.45rem; font-weight: 700; line-height: 1.2; }
+.ppf-estimate + p { margin-top: .3rem; }
+.ppf-included { margin-top: .8rem; }
+.ppf-included ul { display: flex; flex-wrap: wrap; gap: .35rem; margin: .35rem 0 0; padding: 0; list-style: none; }
+.ppf-included li { padding: .13rem .45rem; border: 1px solid var(--line); border-radius: 4px; font-size: .85rem; }
+.ppf-fit-note { margin-top: .65rem; color: #ffe0a6; font-size: .875rem; }
+.ppf-exclusions { margin-top: .6rem; font-size: .9rem; }
+.ppf-exclusions summary { width: fit-content; font-weight: 700; cursor: pointer; }
+.ppf-exclusions p { margin-top: .2rem; color: var(--muted); }
+.ppf-viewer { overflow: hidden; min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.ppf-vehicle-caption { padding: .75rem .85rem .45rem; }
+.ppf-vehicle-caption p:first-child { overflow-wrap: anywhere; color: var(--text); font-weight: 700; }
+.ppf-canvas { display: block; width: 100%; height: auto; aspect-ratio: 9 / 5; background: #101317; cursor: grab; touch-action: pan-y; }
+.ppf-canvas:active { cursor: grabbing; }
+.ppf-views { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem; padding: .65rem .75rem .35rem; }
+.ppf-views button { min-height: 2.6rem; padding: .25rem .3rem; border: 1px solid var(--line); border-radius: 4px; background: var(--background); color: var(--text); font-size: .9rem; }
+.ppf-views button:hover { border-color: var(--muted); }
+.ppf-views button[aria-pressed="true"] { border-color: var(--accent); background: #382127; }
+.ppf-key { display: flex; flex-wrap: wrap; gap: .2rem .85rem; padding: .25rem .8rem; color: var(--muted); font-size: .8rem; }
+.ppf-key span { display: inline-flex; align-items: center; gap: .32rem; }
+.ppf-swatch { display: inline-block; width: .72rem; height: .72rem; border: 1px solid #a3adbc; border-radius: 2px; background: #687789; }
+.ppf-swatch.is-covered { background: #ec5869; }
+.ppf-swatch.is-review { background: #efb556; }
+.ppf-viewer > .form-note { padding: 0 .8rem .65rem; }
+.ppf-panel-status { color: var(--text); }
+.ppf-contact { margin-top: 1rem; }
+.ppf-contact .quote-fields { max-width: 54rem; }
 
 .results-heading { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-bottom: .9rem; }
 .results-controls { display: flex; gap: .5rem; }
@@ -518,6 +562,7 @@ main > section { scroll-margin-top: var(--header-height); }
   .package-guide { grid-template-columns: 1fr; }
   .guide-options { border-top: 1px solid var(--line); }
   .guide-options a:first-child { border-left: 0; }
+  .ppf-packages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 44rem) {
   :root { --header-height: 4rem; }
@@ -552,10 +597,14 @@ main > section { scroll-margin-top: var(--header-height); }
   .contact-grid > div, .contact-grid > div:first-child { padding-inline: 0; }
   .contact-grid > div + div { border-left: 0; border-top: 1px solid var(--line); }
   .interior-work .results-heading { flex-wrap: wrap; }
+  .ppf-configurator { grid-template-columns: 1fr; }
+  .ppf-viewer { grid-row: 1; }
+  #ppf .ppf-vehicle-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 27rem) {
   .tint-fields, .quote-fields { grid-template-columns: 1fr; }
   .service-result { grid-template-columns: minmax(6rem, .65fr) minmax(0, 1fr); }
+  .ppf-packages { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -1031,44 +1080,131 @@ main > section { scroll-margin-top: var(--header-height); }
     </section>
 
     <section class="section band" id="ppf" aria-labelledby="ppf-title">
-      <div class="wrap action-layout">
-        <div>
+      <div class="wrap">
+        <div class="section-head">
           <h2 id="ppf-title">Paint Protection Film</h2>
-          <p class="intro">PPF helps protect painted panels from chips and road debris. Tell us about your vehicle and the areas you want covered for a custom estimate.</p>
-          <dl class="coverage-options">
-            <div><dt>Full Front</dt><dd>Front bumper, full hood, front fenders, and mirror caps.</dd></div>
-            <div><dt>Full Body</dt><dd>Coverage for the vehicle’s exterior painted panels.</dd></div>
-            <div><dt>Trackhawk Package</dt><dd>Tell us which high-impact areas you want to protect on your Jeep Grand Cherokee Trackhawk.</dd></div>
-            <div><dt>Custom Coverage</dt><dd>Choose individual areas such as rocker panels or door edges.</dd></div>
-          </dl>
+          <p class="intro">Clear film helps protect your paint from rock chips and everyday road wear. Compare packages, then preview the coverage on your vehicle’s body style.</p>
         </div>
-        <details class="expand-form">
-          <summary class="btn">Request a PPF Quote</summary>
-          <form class="quote-form" name="ppf-quote" method="POST" action="/quote-thanks.html" data-netlify="true" netlify-honeypot="company-website">
-            <input type="hidden" name="form-name" value="ppf-quote">
-            <p hidden><label>Leave this field blank <input name="company-website" tabindex="-1" autocomplete="off"></label></p>
+
+        <div class="ppf-packages">
+          <article class="ppf-package" data-ppf-package="Partial Front" data-start-price="1400" data-panels="bumper hood headlights">
+            <h3>Partial Front</h3>
+            <p class="package-rate">From <strong>$1,400</strong></p>
+            <p>Cover the front bumper, full hood, and headlights where road debris hits first.</p>
+            <a class="text-link" href="#ppf-configurator">Preview Partial Front</a>
+          </article>
+          <article class="ppf-package" data-ppf-package="Full Front" data-start-price="2000" data-panels="bumper hood headlights fenders mirrors fog">
+            <h3>Full Front</h3>
+            <p class="package-rate">From <strong>$2,000</strong></p>
+            <p>All Partial Front coverage, plus full front fenders, mirror caps, and fog lights where equipped.</p>
+            <a class="text-link" href="#ppf-configurator">Preview Full Front</a>
+          </article>
+          <article class="ppf-package" data-ppf-package="Track Package" data-start-price="2800" data-panels="hood headlights fenders mirrors fog rockers" data-review="bumper">
+            <h3>Track Package</h3>
+            <p class="package-rate">From <strong>$2,800</strong></p>
+            <p>Full hood, front fenders, mirror caps, rocker panels, headlights, and fog lights where equipped.</p>
+            <p class="form-note">Front bumper coverage confirmed with your quote.</p>
+            <a class="text-link" href="#ppf-configurator">Preview Track Package</a>
+          </article>
+          <article class="ppf-package" data-ppf-package="Full Body" data-start-price="5500" data-panels="bumper hood fenders mirrors rockers doors quarters roof rear rearBumper">
+            <h3>Full Body</h3>
+            <p class="package-rate">From <strong>$5,500</strong></p>
+            <p>Coverage for exterior painted panels from bumper to bumper, including doors, roof, and rear panels.</p>
+            <a class="text-link" href="#ppf-configurator">Preview Full Body</a>
+          </article>
+        </div>
+
+        <div class="ppf-add-on" data-ppf-package="Windshield Protection Film" data-start-price="700" data-panels="windshield">
+          <div><h3>Windshield Protection Film</h3><p>Ask about clear film to help protect the front windshield from pitting and chips.</p></div>
+          <div><p class="package-rate">From <strong>$700</strong></p><a class="text-link" href="#ppf-configurator">Preview Windshield Coverage</a></div>
+        </div>
+
+        <form class="ppf-form" id="ppf-configurator" aria-labelledby="ppf-configurator-title" name="ppf-quote" method="POST" action="/quote-thanks.html" data-netlify="true" netlify-honeypot="company-website">
+          <input type="hidden" name="form-name" value="ppf-quote">
+          <input type="hidden" name="estimated-starting-price">
+          <p hidden><label>Leave this field blank <input name="company-website" tabindex="-1" autocomplete="off"></label></p>
+          <h3 id="ppf-configurator-title" tabindex="-1">Preview Coverage on Your Vehicle</h3>
+          <div class="quote-fields ppf-vehicle-fields">
+            <label>Year<input name="vehicle-year" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="2021" required></label>
+            <label>Make<input name="vehicle-make" list="ppf-makes" autocomplete="off" maxlength="60" placeholder="Jeep" required></label>
+            <label>Model<input name="vehicle-model" list="ppf-models" autocomplete="off" maxlength="60" placeholder="Grand Cherokee" required></label>
+            <label>Trim (optional)<input name="vehicle-trim" list="ppf-trims" autocomplete="off" maxlength="60" placeholder="Trackhawk"></label>
+            <datalist id="ppf-makes"></datalist>
+            <datalist id="ppf-models"></datalist>
+            <datalist id="ppf-trims"></datalist>
+          </div>
+
+          <div class="ppf-configurator">
+            <div class="ppf-controls">
+              <div class="quote-fields ppf-choices">
+                <label>PPF Package
+                  <select name="coverage" required>
+                    <option>Partial Front</option>
+                    <option selected>Full Front</option>
+                    <option>Track Package</option>
+                    <option>Full Body</option>
+                    <option>Windshield Protection Film</option>
+                    <option>Custom Coverage</option>
+                    <option>Help me choose</option>
+                  </select>
+                </label>
+                <label>Preview Body Style
+                  <select name="vehicle-body-style">
+                    <option value="auto">Match my vehicle</option>
+                    <option value="sedan">Sedan</option>
+                    <option value="coupe">Sports Car / Coupe</option>
+                    <option value="suv">SUV / Crossover</option>
+                    <option value="pickup">Pickup Truck</option>
+                  </select>
+                </label>
+              </div>
+              <label class="ppf-windshield" data-ppf-windshield>
+                <input type="checkbox" name="windshield-protection" value="Requested">
+                <span><strong>Add windshield protection film</strong><small>Clear protection for the front windshield.</small></span>
+                <span class="ppf-add-on-rate">From $700</span>
+              </label>
+              <div class="ppf-coverage-details" data-ppf-coverage hidden>
+                <p class="ppf-estimate" data-ppf-price aria-live="polite"></p>
+                <p class="form-note" data-ppf-price-note>Final pricing depends on the vehicle and the condition of its paint.</p>
+                <div class="ppf-included" data-ppf-included></div>
+                <p class="ppf-fit-note" data-ppf-review hidden></p>
+                <details class="ppf-exclusions">
+                  <summary>Uncovered Areas</summary>
+                  <p data-ppf-exclusions></p>
+                </details>
+              </div>
+              <noscript><p class="form-note">The coverage viewer needs JavaScript. You can still choose a package and send a quote request.</p></noscript>
+            </div>
+
+            <div class="ppf-viewer" data-ppf-viewer hidden>
+              <div class="ppf-vehicle-caption">
+                <p data-ppf-vehicle>Sports car preview</p>
+                <p class="form-note" data-ppf-model>Illustrative body-style model</p>
+              </div>
+              <canvas class="ppf-canvas" width="720" height="400" role="img" aria-label="3D illustration of paint protection coverage" aria-describedby="ppf-preview-help">See the list of included and uncovered panels.</canvas>
+              <div class="ppf-views" role="group" aria-label="Vehicle viewing angles">
+                <button type="button" data-ppf-angle="front" aria-pressed="true">Front</button>
+                <button type="button" data-ppf-angle="side" aria-pressed="false">Side</button>
+                <button type="button" data-ppf-angle="rear" aria-pressed="false">Rear</button>
+                <button type="button" data-ppf-angle="top" aria-pressed="false">Top</button>
+              </div>
+              <div class="ppf-key" aria-label="Coverage colors">
+                <span><i class="ppf-swatch is-covered"></i>Covered</span>
+                <span><i class="ppf-swatch"></i>Uncovered</span>
+                <span data-ppf-review-key hidden><i class="ppf-swatch is-review"></i>Confirm with quote</span>
+              </div>
+              <p class="form-note" id="ppf-preview-help">Drag to rotate. Tap a panel for details. Exact coverage is confirmed with your quote.</p>
+              <p class="form-note ppf-panel-status" data-ppf-panel aria-live="polite" hidden></p>
+            </div>
+          </div>
+
+          <fieldset class="quote-group ppf-contact">
+            <legend>Request Your PPF Quote</legend>
             <div class="quote-fields">
               <label>Name<input name="customer-name" autocomplete="name" maxlength="100" required></label>
               <label>Email<input type="email" name="email" autocomplete="email" maxlength="150" required></label>
               <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel" maxlength="35"></label>
-              <label>Vehicle Year<input name="vehicle-year" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="2021" required></label>
-              <p class="form-note quote-full" id="ppf-vehicle-help">Start typing for suggestions, or enter your vehicle details manually.</p>
-              <label>Vehicle Make<input name="vehicle-make" list="vehicle-makes" autocomplete="off" maxlength="60" placeholder="Jeep" aria-describedby="ppf-vehicle-help" required></label>
-              <label>Vehicle Model<input name="vehicle-model" list="ppf-models" autocomplete="off" maxlength="60" placeholder="Grand Cherokee" required></label>
-              <label>Trim (optional)<input name="vehicle-trim" list="ppf-trims" autocomplete="off" maxlength="60" placeholder="Trackhawk"></label>
-              <datalist id="ppf-models"></datalist>
-              <datalist id="ppf-trims"></datalist>
-              <label>PPF Coverage
-                <select name="coverage" required>
-                  <option value="">Select a package</option>
-                  <option>Full Front</option>
-                  <option>Full Body</option>
-                  <option>Trackhawk Package</option>
-                  <option>Custom Coverage</option>
-                  <option>Help me choose</option>
-                </select>
-              </label>
-              <label class="quote-full">Paint Condition
+              <label>Paint Condition
                 <select name="paint-condition" required>
                   <option value="">Select an option</option>
                   <option>Paint in good condition</option>
@@ -1078,13 +1214,12 @@ main > section { scroll-margin-top: var(--header-height); }
                 </select>
               </label>
               <label class="quote-full">Anything else? (optional)
-                <textarea name="notes" rows="3" maxlength="1200" placeholder="Tell us which panels you want protected or if you have existing film to remove"></textarea>
+                <textarea name="notes" rows="3" maxlength="1200" placeholder="Tell us about special requests, extra panels, or film you want removed"></textarea>
               </label>
             </div>
-            <p class="form-note form-followup">We’ll follow up to confirm coverage and pricing for your vehicle.</p>
             <button type="submit" class="btn">Send PPF Quote Request</button>
-          </form>
-        </details>
+          </fieldset>
+        </form>
       </div>
     </section>
 
@@ -1216,14 +1351,14 @@ main > section { scroll-margin-top: var(--header-height); }
 <script>
 (() => {
   const models = {
-    Acura: ['Integra', 'MDX', 'RDX', 'TLX', 'ZDX'],
+    Acura: ['Integra', 'MDX', 'NSX', 'RDX', 'TLX', 'ZDX'],
     Audi: ['A3', 'A4', 'A5', 'A6', 'Q3', 'Q5', 'Q7', 'Q8', 'e-tron'],
     BMW: ['2 Series', '3 Series', '4 Series', '5 Series', '7 Series', 'X1', 'X3', 'X5', 'X6', 'X7', 'i4', 'iX'],
     Buick: ['Enclave', 'Encore GX', 'Envision', 'Envista'],
     Cadillac: ['CT4', 'CT5', 'Escalade', 'Lyriq', 'XT4', 'XT5', 'XT6'],
     Chevrolet: ['Blazer', 'Camaro', 'Colorado', 'Corvette', 'Equinox', 'Malibu', 'Silverado', 'Suburban', 'Tahoe', 'Trailblazer', 'Traverse', 'Trax'],
     Dodge: ['Challenger', 'Charger', 'Durango', 'Hornet'],
-    Ford: ['Bronco', 'Bronco Sport', 'Edge', 'Escape', 'Expedition', 'Explorer', 'F-150', 'F-250', 'Maverick', 'Mustang', 'Mustang Mach-E', 'Ranger', 'Transit', 'Transit Connect'],
+    Ford: ['Bronco', 'Bronco Sport', 'Edge', 'Escape', 'Expedition', 'Explorer', 'F-150', 'F-250', 'F-350', 'Maverick', 'Mustang', 'Mustang Mach-E', 'Ranger', 'Transit', 'Transit Connect'],
     Genesis: ['G70', 'G80', 'G90', 'GV60', 'GV70', 'GV80'],
     GMC: ['Acadia', 'Canyon', 'Sierra', 'Terrain', 'Yukon'],
     Honda: ['Accord', 'Civic', 'CR-V', 'Fit', 'HR-V', 'Odyssey', 'Passport', 'Pilot', 'Prologue', 'Ridgeline'],
@@ -1234,6 +1369,7 @@ main > section { scroll-margin-top: var(--header-height); }
     Lexus: ['ES', 'GS', 'GX', 'IS', 'LC', 'LS', 'LX', 'NX', 'RC', 'RX', 'TX', 'UX'],
     Lincoln: ['Aviator', 'Corsair', 'Nautilus', 'Navigator'],
     Mazda: ['CX-3', 'CX-30', 'CX-5', 'CX-50', 'CX-70', 'CX-9', 'CX-90', 'Mazda3', 'Mazda6', 'MX-5 Miata'],
+    McLaren: ['570S', '600LT', '650S', '720S', '750S', 'Artura', 'GT'],
     'Mercedes-Benz': ['A-Class', 'C-Class', 'CLA', 'E-Class', 'G-Class', 'GLA', 'GLB', 'GLC', 'GLE', 'GLS', 'S-Class', 'Sprinter'],
     Nissan: ['Altima', 'Ariya', 'Armada', 'Frontier', 'GT-R', 'Kicks', 'Leaf', 'Maxima', 'Murano', 'Pathfinder', 'Rogue', 'Sentra', 'Titan', 'Versa', 'Z'],
     Porsche: ['718 Boxster', '718 Cayman', '911', 'Cayenne', 'Macan', 'Panamera', 'Taycan'],
@@ -1269,14 +1405,13 @@ main > section { scroll-margin-top: var(--header-height); }
     }));
   }
 
-  setOptions(document.getElementById('vehicle-makes'), Object.keys(models));
-
   for (const form of document.querySelectorAll('form[name="tint-quote"], form[name="ppf-quote"]')) {
     const year = form.elements.namedItem('vehicle-year');
     const make = form.elements.namedItem('vehicle-make');
     const model = form.elements.namedItem('vehicle-model');
     const modelList = document.getElementById(model.getAttribute('list'));
     const trimList = document.getElementById(form.elements.namedItem('vehicle-trim').getAttribute('list'));
+    setOptions(document.getElementById(make.getAttribute('list')), Object.keys(models));
 
     function updateTrims() {
       const vehicle = [year.value.trim(), key(make.value), key(model.value)].join(':');
@@ -1600,5 +1735,6 @@ main > section { scroll-margin-top: var(--header-height); }
   update();
 })();
   </script>
+  <script src="ppf-preview.js" defer></script>
 </body>
 </html>
